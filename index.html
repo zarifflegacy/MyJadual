@@ -29,7 +29,7 @@
        const API_URL = "PASTE_APPS_SCRIPT_URL";
        ===================================================================== -->
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxVkhdP4lwD0-jPybQL2is4JudoECPYc2WgC3p8EjxzG8USeAcz9OpA4qGFdJzhUKPyQg/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwLXhJDeBPKw6wKPo9ysP00qmJxqvEXGzwuIxDGrhnyrej1CUbIHCnueg25S6XDaleHvg/exec";
   </script>
 
   <!-- PEMUAT (LOADING OVERLAY) -->
@@ -151,16 +151,19 @@
             <i class="fa-brands fa-whatsapp text-base"></i> Hubungi Super Admin (Renew Akaun)
           </a>
         </div>
+
         <div>
           <label id="loginIdLabel" class="block text-xs font-bold text-slate-700 uppercase mb-1">ID Pengguna</label>
           <input type="text" id="inputLoginId" required autocomplete="new-password" placeholder="Masukkan ID Pengguna anda"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm">
         </div>
+
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kata Laluan</label>
           <input type="password" id="inputLoginPass" required autocomplete="new-password" placeholder="••••••••••••"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm">
         </div>
+
         <button type="submit" id="btnSubmitLogin" class="w-full py-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-right-to-bracket"></i> Log Masuk Sistem
         </button>
@@ -280,7 +283,6 @@
             <button onclick="switchUserSettingTab('peraturan')" data-ustab="peraturan" class="us-tab-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold">6. Peraturan</button>
             <button onclick="switchUserSettingTab('guruganti')" data-ustab="guruganti" class="us-tab-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold">7. Guru Ganti</button>
           </div>
-          <!-- Kawalan Template CSV & Import CSV Global untuk Tab Aktif -->
           <div id="globalCsvButtonsBox" class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="downloadSettingCsvTemplate()" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-1.5">
               <i class="fa-solid fa-file-arrow-down"></i> Template CSV
@@ -292,9 +294,7 @@
           </div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 1: MAKLUMAT SEKOLAH & HARI BERSEKOLAH
-             =============================================================== -->
+        <!-- SUB-TAB 1: SEKOLAH & HARI -->
         <div id="ustab-sekolah" class="us-tab-panel pt-4 space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -359,9 +359,7 @@
           </div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 2: MAKLUMAT GURU
-             =============================================================== -->
+        <!-- SUB-TAB 2: MAKLUMAT GURU -->
         <div id="ustab-guru" class="us-tab-panel hidden pt-4 space-y-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-chalkboard-user mr-1.5 text-emerald-700"></i> Pendaftaran Maklumat Guru</h4>
@@ -381,7 +379,6 @@
               </div>
             </form>
           </div>
-
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse bg-white">
               <thead class="bg-slate-200 text-slate-700">
@@ -400,9 +397,7 @@
           </div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 3: MAKLUMAT KELAS
-             =============================================================== -->
+        <!-- SUB-TAB 3: MAKLUMAT KELAS -->
         <div id="ustab-kelas" class="us-tab-panel hidden pt-4 space-y-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-users-rectangle mr-1.5 text-indigo-700"></i> Pendaftaran Maklumat Kelas</h4>
@@ -416,7 +411,6 @@
               </div>
             </form>
           </div>
-
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse bg-white">
               <thead class="bg-slate-200 text-slate-700">
@@ -431,9 +425,7 @@
           </div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 4: SUBJEK & AGIHAN
-             =============================================================== -->
+        <!-- SUB-TAB 4: SUBJEK & AGIHAN -->
         <div id="ustab-subjek" class="us-tab-panel hidden pt-4 space-y-6">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-book mr-1.5 text-blue-700"></i> A. Senarai Mata Pelajaran & Warna Perwakilan</h4>
@@ -481,6 +473,7 @@
                 </label>
               </div>
             </div>
+
             <form onsubmit="saveLessonAssignment(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <input type="hidden" id="lesEditId">
               <div>
@@ -532,6 +525,7 @@
                 </button>
               </div>
             </form>
+
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse bg-white">
                 <thead class="bg-slate-200 text-slate-700">
@@ -550,9 +544,7 @@
           </div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 5: WAKTU PERSEKOLAHAN MENGIKUT TAHAP
-             =============================================================== -->
+        <!-- SUB-TAB 5: WAKTU PERSEKOLAHAN -->
         <div id="ustab-waktu" class="us-tab-panel hidden pt-4 space-y-5">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div class="flex items-center justify-between">
@@ -608,13 +600,10 @@
               </div>
             </form>
           </div>
-
           <div id="schoolHoursTablesContainer" class="space-y-4"></div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 6: MAKLUMAT PERATURAN (UMUM, 56 PERATURAN TERPERINCI & KHUSUS MANUAL)
-             =============================================================== -->
+        <!-- SUB-TAB 6: PERATURAN -->
         <div id="ustab-peraturan" class="us-tab-panel hidden pt-4 space-y-5">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -717,9 +706,7 @@
           </div>
         </div>
 
-        <!-- ===============================================================
-             SUB-TAB 7: GURU GANTI (JANA LAPORAN PNG 9:16 & JANA LAPORAN WORD)
-             =============================================================== -->
+        <!-- SUB-TAB 7: GURU GANTI -->
         <div id="ustab-guruganti" class="us-tab-panel hidden pt-4 space-y-5">
           <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -758,7 +745,6 @@
               </div>
             </form>
 
-            <!-- Senarai Rekod Guru Ganti Mengikut Tarikh Dipilih -->
             <div class="bg-white rounded-xl border border-slate-300 overflow-hidden">
               <div class="bg-slate-100 px-3.5 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800" id="reliefTableHeaderTitle">Senarai Jadual Guru Ganti</span>
@@ -971,7 +957,6 @@
           </div>
         </form>
 
-        <!-- Pengurusan Akaun Pengguna -->
         <div>
           <h4 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-users-gear mr-1 text-blue-400"></i> Pengurusan Akaun Log Masuk Pengguna & Tempoh Sah Aktif</h4>
           <form onsubmit="saveUserAccount(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 mb-4 bg-slate-800/70 p-3.5 rounded-xl border border-slate-700">
@@ -1297,7 +1282,6 @@
       const saDot = document.getElementById('saConnectionDot');
       const saTitle = document.getElementById('saConnectionTitle');
       const saDesc = document.getElementById('saConnectionDesc');
-
       if (connected) {
         if (saBanner) saBanner.className = 'p-4 rounded-xl border-2 flex flex-wrap items-center justify-between gap-3 bg-emerald-950/90 border-emerald-500 text-emerald-100 transition-all';
         if (saDot) saDot.className = 'w-4 h-4 rounded-full bg-emerald-400 shadow-lg animate-pulse';
@@ -1313,7 +1297,7 @@
 
     function isApiConfigured() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return true;
-      return Boolean(API_URL && API_URL !== 'PASTE_APPS_SCRIPT_URL' && API_URL.startsWith('http'));
+      return Boolean(typeof API_URL !== 'undefined' && API_URL && API_URL !== 'PASTE_APPS_SCRIPT_URL' && API_URL.trim().startsWith('http'));
     }
 
     async function testBackendConnection() {
@@ -1331,7 +1315,7 @@
           showToast('Berjaya disambungkan ke Backend Google Sheets!', 'success');
           refreshAllViews();
         } else {
-          updateBackendStatusIndicators(false, res.message || 'Maklum balas tidak sah dari pelayan.');
+          updateBackendStatusIndicators(false, (res && res.message) || 'Maklum balas tidak sah dari pelayan.');
         }
       } catch (err) {
         updateBackendStatusIndicators(false, err.message);
@@ -1342,9 +1326,7 @@
     function executeLocalBackend(payload) {
       loadLocalDB();
       const { action } = payload;
-
       if (action === 'fetchAll') return { status: 'success', data: DB };
-
       if (action === 'login') {
         const { loginId, password, loginType } = payload;
         if (loginType === 'superadmin') {
@@ -1377,7 +1359,6 @@
           }
         };
       }
-
       if (action === 'saveRecord') {
         const { sheet, record } = payload;
         DB[sheet] = DB[sheet] || [];
@@ -1396,31 +1377,26 @@
         saveLocalDB();
         return { status: 'success', data: DB, record: rec };
       }
-
       if (action === 'deleteRecord') {
         DB[payload.sheet] = (DB[payload.sheet] || []).filter(x => String(x.id) !== String(payload.id));
         saveLocalDB();
         return { status: 'success', data: DB };
       }
-
       if (action === 'replaceSheetBatch') {
         DB[payload.sheet] = payload.records;
         saveLocalDB();
         return { status: 'success', data: DB };
       }
-
       if (action === 'updateSettings') {
         DB.SettingsMap = { ...DB.SettingsMap, ...payload.settings };
         saveLocalDB();
         return { status: 'success', data: DB };
       }
-
       if (action === 'saveTimetableBatch') {
         DB.Timetable = payload.entries.map((e, i) => ({ ...e, id: e.id || ('TT-' + Date.now() + '-' + i) }));
         saveLocalDB();
         return { status: 'success', data: DB };
       }
-
       return { status: 'error', message: 'Tindakan tidak sah.' };
     }
 
@@ -1429,7 +1405,6 @@
         updateBackendStatusIndicators(false);
         return executeLocalBackend(payload);
       }
-
       showLoader(true, 'Menyegerakkan dengan Google Sheets...');
       try {
         if (typeof google !== 'undefined' && google.script && google.script.run) {
@@ -1442,12 +1417,19 @@
           }
           return res;
         }
-        const response = await fetch(API_URL, {
+        const response = await fetch(API_URL.trim(), {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const data = await response.json();
+        const textResponse = await response.text();
+        let data;
+        try {
+          data = JSON.parse(textResponse);
+        } catch (parseErr) {
+          throw new Error('Maklum balas pelayan bukan format JSON yang sah. Pastikan Deployment Google Apps Script disetkan kepada "Anyone".');
+        }
         if (data && data.status === 'success') {
           updateBackendStatusIndicators(true);
           if (data.data) { DB = data.data; saveLocalDB(); }
@@ -1472,7 +1454,6 @@
       const todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
       const relDateEl = document.getElementById('reliefDateInput');
       if (relDateEl) relDateEl.value = todayISO;
-
       try {
         const res = await callBackend({ action: 'fetchAll' });
         if (res && res.status === 'success') {
@@ -1531,7 +1512,6 @@
       const titleEl = document.getElementById('loginModeTitle');
       const backBtn = document.getElementById('btnBackToUserLogin');
       const idLabel = document.getElementById('loginIdLabel');
-
       if (mode === 'superadmin') {
         titleEl.innerHTML = '<i class="fa-solid fa-shield-halved text-amber-600"></i> Log Masuk Super Admin';
         backBtn.classList.remove('hidden');
@@ -1551,7 +1531,6 @@
       const waBtn = document.getElementById('loginExpiredWaBtn');
       errBox.classList.add('hidden');
       waBtn.classList.add('hidden');
-
       try {
         const res = await callBackend({ action: 'login', loginId, password, loginType: LOGIN_MODE });
         if (res && res.status === 'success') {
@@ -1561,10 +1540,8 @@
           document.getElementById('userHeaderControls').classList.remove('hidden');
           document.getElementById('currentUserName').textContent = CURRENT_USER.name;
           document.getElementById('currentUserRole').textContent = CURRENT_USER.role;
-
           const isSA = CURRENT_USER.role === 'SuperAdmin';
           document.getElementById('userMainNav').classList.toggle('hidden', isSA);
-
           if (isSA) {
             switchTab('superadmin');
           } else {
@@ -1574,9 +1551,9 @@
           updateUserValidityUI();
           showToast(`Selamat datang, ${CURRENT_USER.name}!`, 'success');
         } else {
-          document.getElementById('loginErrorMsg').textContent = res.message || 'Log masuk gagal.';
+          document.getElementById('loginErrorMsg').textContent = (res && res.message) || 'Log masuk gagal.';
           errBox.classList.remove('hidden');
-          if (res.expired) {
+          if (res && res.expired) {
             const link = getPrimaryWhatsappLink(res.user?.name || '', loginId);
             if (link !== '#') {
               waBtn.href = link;
@@ -1785,7 +1762,6 @@
           const weeklyCount = Number(r[5]) || 4;
           const slotBlock = Number(r[6]) || 1;
           const customSplit = (r[7] || '').replace(/;/g, ',').trim();
-
           await callBackend({
             action: 'saveRecord',
             sheet: 'LessonAssignments',
@@ -1832,7 +1808,6 @@
       if (rows.length < 2) return showToast('Fail CSV kosong atau tiada data.', 'error');
       const dataRows = rows.slice(1);
       const tab = CURRENT_USER_SETTING_TAB;
-
       try {
         if (tab === 'sekolah') {
           for (const r of dataRows) {
@@ -1875,7 +1850,6 @@
             const targetDays = dayNameRaw === 'SEMUA HARI'
               ? (DB.Days || [])
               : (DB.Days || []).filter(d => d.name.toLowerCase() === dayNameRaw.toLowerCase());
-
             if (tier && targetDays.length > 0) {
               for (const dayObj of targetDays) {
                 await callBackend({
@@ -1929,12 +1903,14 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Schools', record });
       if (res.status === 'success') { DB = res.data; resetSchoolForm(); refreshAllViews(); showToast('Maklumat sekolah disimpan.', 'success'); }
     }
+
     function resetSchoolForm() {
       document.getElementById('schEditId').value = '';
       document.getElementById('schName').value = '';
       document.getElementById('schYear').value = '';
       document.getElementById('schNumDays').value = 5;
     }
+
     function editSchoolRow(s) {
       document.getElementById('schEditId').value = s.id;
       document.getElementById('schName').value = s.name;
@@ -1958,6 +1934,7 @@
         showToast('Hari bersekolah dikemas kini.', 'success');
       }
     }
+
     function editDayRow(d) {
       document.getElementById('dayEditId').value = d.id;
       document.getElementById('dayOrderInput').value = d.orderIndex;
@@ -2008,6 +1985,7 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Teachers', record });
       if (res.status === 'success') { DB = res.data; resetTeacherForm(); refreshAllViews(); showToast('Maklumat guru disimpan.', 'success'); }
     }
+
     function resetTeacherForm() {
       document.getElementById('tchEditId').value = '';
       document.getElementById('tchNameInput').value = '';
@@ -2016,6 +1994,7 @@
       document.getElementById('tchEmailInput').value = '';
       document.getElementById('tchColorInput').value = '#059669';
     }
+
     function editTeacherRow(t) {
       document.getElementById('tchEditId').value = t.id;
       document.getElementById('tchNameInput').value = t.name;
@@ -2024,6 +2003,7 @@
       document.getElementById('tchEmailInput').value = t.email || '';
       document.getElementById('tchColorInput').value = t.colorHex || '#059669';
     }
+
     function renderTeachers() {
       document.getElementById('teachersTableBody').innerHTML = (DB.Teachers || []).map(t => {
         const linkedAssignments = (DB.LessonAssignments || []).filter(a => {
@@ -2066,16 +2046,19 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Classes', record });
       if (res.status === 'success') { DB = res.data; resetClassForm(); refreshAllViews(); showToast('Maklumat kelas disimpan.', 'success'); }
     }
+
     function resetClassForm() {
       document.getElementById('clsEditId').value = '';
       document.getElementById('clsNameInput').value = '';
       document.getElementById('clsShortInput').value = '';
     }
+
     function editClassRow(c) {
       document.getElementById('clsEditId').value = c.id;
       document.getElementById('clsNameInput').value = c.name;
       document.getElementById('clsShortInput').value = c.shortName;
     }
+
     function renderClasses() {
       document.getElementById('classesTableBody').innerHTML = (DB.Classes || []).map(c => `
         <tr>
@@ -2118,7 +2101,6 @@
       const custom = document.getElementById('lesCustomSplit').value.trim();
       const previewEl = document.getElementById('slotSplitPreviewText');
       if (!previewEl) return;
-
       const blocks = computeLessonSlotBlocks(weekly, block, custom);
       const sum = blocks.reduce((acc, v) => acc + v, 0);
       if (custom && sum !== weekly) {
@@ -2141,12 +2123,14 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Subjects', record });
       if (res.status === 'success') { DB = res.data; resetSubjectMasterForm(); refreshAllViews(); showToast('Subjek disimpan.', 'success'); }
     }
+
     function resetSubjectMasterForm() {
       document.getElementById('subEditId').value = '';
       document.getElementById('subNameInput').value = '';
       document.getElementById('subShortInput').value = '';
       document.getElementById('subColorInput').value = '#2563eb';
     }
+
     function editSubjectMaster(s) {
       document.getElementById('subEditId').value = s.id;
       document.getElementById('subNameInput').value = s.name;
@@ -2184,6 +2168,7 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'LessonAssignments', record });
       if (res.status === 'success') { DB = res.data; resetLessonAssignmentForm(); refreshAllViews(); showToast('Pendaftaran agihan subjek disimpan.', 'success'); }
     }
+
     function resetLessonAssignmentForm() {
       document.getElementById('lesEditId').value = '';
       document.getElementById('lesTch1Id').value = '';
@@ -2194,6 +2179,7 @@
       document.getElementById('lesCustomSplit').value = '';
       updateSlotSplitPreview();
     }
+
     function editLessonAssignment(a) {
       document.getElementById('lesEditId').value = a.id;
       document.getElementById('lesSubId').value = a.subjectId;
@@ -2238,7 +2224,6 @@
       if (curT1) document.getElementById('lesTch1Id').value = curT1;
       if (curT2) document.getElementById('lesTch2Id').value = curT2;
       if (curT3) document.getElementById('lesTch3Id').value = curT3;
-
       updateSlotSplitPreview();
 
       document.getElementById('lessonsAssignmentTableBody').innerHTML = (DB.LessonAssignments || []).map(a => {
@@ -2294,11 +2279,13 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'ScheduleTiers', record });
       if (res.status === 'success') { DB = res.data; resetTierForm(); refreshAllViews(); showToast('Tahap waktu persekolahan disimpan.', 'success'); }
     }
+
     function resetTierForm() {
       document.getElementById('tierEditId').value = '';
       document.getElementById('tierNameInput').value = '';
       document.querySelectorAll('.tier-cls-chk').forEach(cb => cb.checked = false);
     }
+
     function editTierRow(t) {
       document.getElementById('tierEditId').value = t.id;
       document.getElementById('tierNameInput').value = t.name;
@@ -2360,6 +2347,7 @@
         showToast('Slot waktu persekolahan disimpan.', 'success');
       }
     }
+
     function editTimeSlot(s) {
       document.getElementById('slotEditId').value = s.id;
       document.getElementById('slotTierSelect').value = s.tierId;
@@ -2476,7 +2464,6 @@
       const filtered = ADVANCED_RULES_CATALOG.filter(r =>
         !query || r.title.toLowerCase().includes(query) || (`#${r.id}`).includes(query)
       );
-
       container.innerHTML = filtered.map(r => {
         const state = savedMap[r.id] || { active: false, val: r.defaultVal ?? '' };
         return `
@@ -2504,7 +2491,6 @@
           val: valInput ? valInput.value : ''
         };
       });
-
       const patch = {
         advancedRules56: JSON.stringify(currentMap)
       };
@@ -2520,7 +2506,6 @@
         patch.ruleMaxConsecActive = currentMap[6].active ? 'true' : 'false';
         if (currentMap[6].val) patch.ruleMaxConsecVal = String(currentMap[6].val);
       }
-
       const res = await callBackend({ action: 'updateSettings', settings: patch });
       if (res.status === 'success') {
         DB = res.data;
@@ -2585,7 +2570,6 @@
       document.getElementById('ruleMinDailyVal').value = DB.SettingsMap.ruleMinDailyVal || 2;
       document.getElementById('ruleMaxConsecActive').checked = String(DB.SettingsMap.ruleMaxConsecActive) === 'true';
       document.getElementById('ruleMaxConsecVal').value = DB.SettingsMap.ruleMaxConsecVal || 3;
-
       renderAdvancedRulesList();
 
       const assignOpts = (DB.LessonAssignments || []).map(a => {
@@ -2678,7 +2662,6 @@
         const absentTch = DB.Teachers.find(t => t.id === rec.absentTeacherId);
         const subObj = DB.Subjects.find(s => s.id === rec.subjectId);
         const clsObj = DB.Classes.find(c => c.id === rec.classId);
-
         const teacherOptions = `<option value="">-- Tiada Guru Ganti Lapang --</option>` +
           (DB.Teachers || [])
             .filter(t => t.id !== rec.absentTeacherId)
@@ -2732,7 +2715,6 @@
       if (!dateVal || !absentTeacherId) {
         return showToast('Sila pilih tarikh dan nama guru yang tidak hadir.', 'error');
       }
-
       const dayObj = detectDayObjectFromDate(dateVal);
       if (!dayObj) {
         return showToast('Tarikh yang dipilih bukan hari persekolahan dalam tetapan sekolah.', 'error');
@@ -2784,7 +2766,6 @@
         });
 
         const chosenRelief = freeTeachers[0] || null;
-
         const newRec = {
           date: dateVal,
           dayId: dayObj.id,
@@ -2814,7 +2795,6 @@
       showToast(`Berjaya menjana ${createdCount} slot jadual guru ganti bagi ${absentTeacher?.name || 'guru'}.`, 'success');
     }
 
-    // JANA LAPORAN GURU GANTI DALAM FORMAT PNG (ASPECT RATIO 9:16 - 1080x1920)
     function generateReliefReportPng() {
       const dateVal = document.getElementById('reliefDateInput')?.value || '';
       if (!dateVal) return showToast('Sila pilih tarikh laporan guru ganti dahulu.', 'error');
@@ -2826,7 +2806,6 @@
       const dayObj = detectDayObjectFromDate(dateVal);
       const dateTitle = `${formatMalayDate(dateVal)} ${dayObj ? '(' + dayObj.name + ')' : ''}`;
 
-      // Resolusi Portrait 9:16 (1080 x 1920)
       const width = 1080;
       const height = 1920;
       const canvas = document.createElement('canvas');
@@ -2834,11 +2813,9 @@
       canvas.height = height;
       const ctx = canvas.getContext('2d');
 
-      // Latar Belakang Utama
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, width, height);
 
-      // Header Banner Gelap
       const headerHeight = 290;
       const grad = ctx.createLinearGradient(0, 0, width, headerHeight);
       grad.addColorStop(0, '#0f172a');
@@ -2846,11 +2823,9 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, headerHeight);
 
-      // Jalur Aksen Emas/Biru Muda
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(0, headerHeight - 8, width, 8);
 
-      // Teks Header
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.font = 'bold 34px "Plus Jakarta Sans", Arial, sans-serif';
@@ -2860,31 +2835,24 @@
       ctx.font = 'bold 42px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText('JADUAL GURU GANTI', width / 2, 150);
 
-      // Lencana Tarikh
       ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.beginPath();
       ctx.roundRect(190, 180, 700, 62, 16);
       ctx.fill();
-
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 28px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(`Tarikh: ${dateTitle}`, width / 2, 221);
 
-      // Jadual Rekod
       const marginX = 48;
       const tableW = width - marginX * 2;
       let curY = 335;
-
-      // Lajur: Bil (65), Guru Tidak Hadir (245), Subjek (155), Masa (165), Kelas (110), Guru Ganti (244) = 984px
       const colWidths = [65, 245, 155, 165, 110, 244];
       const colHeaders = ['Bil', 'Guru Tidak Hadir', 'Subjek', 'Masa', 'Kelas', 'Guru Ganti'];
 
-      // Header Jadual
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(marginX, curY, tableW, 64);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 21px "Plus Jakarta Sans", Arial, sans-serif';
-
       let colX = marginX;
       colHeaders.forEach((h, idx) => {
         ctx.textAlign = idx === 0 || idx === 3 || idx === 4 ? 'center' : 'left';
@@ -2894,7 +2862,6 @@
       });
       curY += 64;
 
-      // Helper untuk membalut teks dalam lajur
       function drawWrappedCellText(text, x, y, maxW, lineHeight, maxLines = 3) {
         const words = String(text || '-').split(' ');
         const lines = [];
@@ -2915,13 +2882,11 @@
         });
       }
 
-      // Kira tinggi baris dinamik supaya muat dalam 9:16
       const availableBodyHeight = height - curY - 130;
       const rowH = Math.min(115, Math.max(72, Math.floor(availableBodyHeight / Math.max(records.length, 1))));
 
       records.forEach((rec, i) => {
         if (curY + rowH > height - 100) return;
-
         const absT = DB.Teachers.find(t => t.id === rec.absentTeacherId)?.name || rec.absentTeacherName || '-';
         const subObj = DB.Subjects.find(s => s.id === rec.subjectId);
         const subN = subObj ? `${subObj.name} (${subObj.shortName})` : (rec.subjectName || '-');
@@ -2929,18 +2894,15 @@
         const clsN = clsObj ? clsObj.shortName : (rec.className || '-');
         const relT = DB.Teachers.find(t => t.id === rec.reliefTeacherId)?.name || rec.reliefTeacherName || '-';
 
-        // Latar baris berselang-seli
         ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f1f5f9';
         ctx.fillRect(marginX, curY, tableW, rowH);
 
-        // Sempadan sel
         ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(marginX, curY, tableW, rowH);
 
         let cx = marginX;
         const rowValues = [String(i + 1), absT, subN, rec.timeRange || '-', clsN, relT];
-
         rowValues.forEach((val, cIdx) => {
           if (cIdx > 0) {
             ctx.beginPath();
@@ -2973,11 +2935,9 @@
           }
           cx += colWidths[cIdx];
         });
-
         curY += rowH;
       });
 
-      // Footer Bawah (9:16)
       ctx.fillStyle = '#e2e8f0';
       ctx.fillRect(0, height - 85, width, 85);
       ctx.fillStyle = '#475569';
@@ -2985,7 +2945,6 @@
       ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(`Dijana melalui ${DB.SettingsMap.appName || 'MyJadual'} • © 2026 Zariff Legacy`, width / 2, height - 34);
 
-      // Muat turun fail PNG
       canvas.toBlob((blob) => {
         if (!blob) return showToast('Gagal menjana fail PNG.', 'error');
         const link = document.createElement('a');
@@ -3050,7 +3009,6 @@
         </body>
         </html>
       `;
-
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
@@ -3088,10 +3046,13 @@
     function validateScheduleConflicts(entries) {
       const conflicts = [];
       const advMap = getSavedAdvancedRulesMap();
+
       const maxDailyOn = String(DB.SettingsMap.ruleMaxDailyActive) === 'true' || Boolean(advMap[10]?.active);
       const maxDailyVal = Number(advMap[10]?.active && advMap[10]?.val ? advMap[10].val : (DB.SettingsMap.ruleMaxDailyVal || 6));
+
       const maxConsecOn = String(DB.SettingsMap.ruleMaxConsecActive) === 'true' || Boolean(advMap[6]?.active);
       const maxConsecVal = Number(advMap[6]?.active && advMap[6]?.val ? advMap[6].val : (DB.SettingsMap.ruleMaxConsecVal || 3));
+
       const maxDiffSubjDailyOn = Boolean(advMap[54]?.active);
       const maxDiffSubjDailyVal = Number(advMap[54]?.val || 4);
 
@@ -3114,7 +3075,6 @@
           const trB = getClassSlotTime(b.classId, b.dayId, b.slotNum);
           const sameSlot = Number(a.slotNum) === Number(b.slotNum);
           const timeOverlap = (trA && trB) ? (trA.start < trB.end && trB.start < trA.end) : sameSlot;
-
           if (timeOverlap) {
             if (a.classId === b.classId) {
               conflicts.push(`Pertindihan Kelas pada ${a.dayId} Slot ${a.slotNum}.`);
@@ -3136,7 +3096,6 @@
             const tSlots = entries
               .filter(e => e.dayId === d.id && (Array.isArray(e.teacherIds) ? e.teacherIds : String(e.teacherIds || '').split(',')).includes(t.id))
               .sort((x, y) => Number(x.slotNum) - Number(y.slotNum));
-
             if (maxDailyOn && tSlots.length > maxDailyVal) {
               conflicts.push(`Guru ${t.name} melebihi had ${maxDailyVal} slot sehari (#10) pada ${d.name}.`);
             }
@@ -3248,7 +3207,6 @@
               : Array.from({ length: 12 }, (_, idx) => ({ slotNum: idx + 1, isBreak: false }));
 
             const validTeachingSlots = allDaySlots.filter(s => String(s.isBreak) !== 'true' && s.isBreak !== true);
-
             const candidateStartSlots = pinRule
               ? validTeachingSlots.filter(s => Number(s.slotNum) === Number(pinRule.slotNum))
               : validTeachingSlots;
@@ -3389,7 +3347,6 @@
       }
 
       const sortedNums = Array.from(slotNumbersSet).sort((a, b) => a - b);
-
       let defaultDurationMin = 30;
       const sampleTimed = relevantSlots.find(s => s.startTime && s.endTime);
       if (sampleTimed) {
@@ -3487,7 +3444,6 @@
         });
         html += `</tr>`;
       });
-
       html += `</tbody></table>`;
       container.innerHTML = html;
     }
@@ -3838,6 +3794,7 @@
         await fn();
       }
     });
+
     function confirmDeleteRecord(sheet, id) {
       openConfirmModal('Sahkan Pemadaman', `Adakah anda pasti mahu memadam rekod ini daripada ${sheet}?`, async () => {
         const res = await callBackend({ action: 'deleteRecord', sheet, id });
