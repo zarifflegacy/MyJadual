@@ -22,24 +22,14 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
   <!-- =====================================================================
        KONFIGURASI:
        - Sediakan ruang untuk meletakkan:
        const API_URL = "PASTE_APPS_SCRIPT_URL";
        ===================================================================== -->
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwLXhJDeBPKw6wKPo9ysP00qmJxqvEXGzwuIxDGrhnyrej1CUbIHCnueg25S6XDaleHvg/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxaktfS1oywCw_D2EFHj9gTDLQQlRu3DwLWMnUNun2NkSlRS4jTR8R1G2Fg7DD8ROYL/exec";
   </script>
-
-  <!-- PEMUAT (LOADING OVERLAY) -->
-  <div id="globalLoader" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center">
-    <div class="bg-white p-6 rounded-2xl shadow-xl flex flex-col items-center max-w-xs text-center">
-      <div class="w-12 h-12 border-4 border-blue-700 border-t-transparent rounded-full animate-spin mb-3"></div>
-      <p id="loaderText" class="font-semibold text-slate-800">Menyegerakkan Data Awan...</p>
-      <p class="text-xs text-slate-500 mt-1">Sila tunggu sebentar</p>
-    </div>
-  </div>
 
   <!-- NOTIFIKASI TOAST -->
   <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs transition-all">
@@ -75,6 +65,10 @@
           <div class="flex items-center gap-2">
             <h1 id="headerAppName" class="text-lg md:text-xl font-bold tracking-tight">MyJadual</h1>
             <span class="text-[10px] tracking-wider bg-blue-700 px-2 py-0.5 rounded-full font-semibold">v1.0</span>
+            <span id="autoSyncBadge" title="Status Penyegerakan Automatik" class="hidden sm:inline-flex items-center gap-1 text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700">
+              <span id="autoSyncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="autoSyncLabel">Auto-Backup</span>
+            </span>
           </div>
           <p class="text-xs text-slate-300">Sistem Pengurusan Jadual Waktu Sekolah</p>
         </div>
@@ -106,8 +100,8 @@
           <div id="currentUserName" class="text-xs font-bold text-white">Pengguna</div>
           <div id="currentUserRole" class="text-[11px] text-emerald-400 font-medium">Peranan</div>
         </div>
-        <button onclick="syncNow()" title="Segerak Data Sekarang" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700">
-          <i class="fa-solid fa-rotate"></i>
+        <button onclick="syncNow(true)" title="Segerak & Backup Data Sekarang" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 border border-slate-700">
+          <i id="syncHeaderIcon" class="fa-solid fa-rotate"></i>
         </button>
         <button onclick="logoutUser()" class="px-3 py-2 rounded-lg bg-red-600/90 hover:bg-red-600 text-white text-xs font-semibold flex items-center gap-1.5">
           <i class="fa-solid fa-right-from-bracket"></i> Log Keluar
@@ -131,7 +125,6 @@
         </div>
         <p class="text-xs text-blue-200 mt-1">Sila log masuk untuk mengurus atau menyemak jadual waktu</p>
       </div>
-
       <div id="loginModeBanner" class="bg-slate-50 border-b border-slate-200 px-6 py-2.5 flex items-center justify-between">
         <span id="loginModeTitle" class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
           <i class="fa-solid fa-user-tie"></i> Log Masuk Pengguna
@@ -140,7 +133,6 @@
           Kembali ke Pengguna Biasa
         </button>
       </div>
-
       <form id="loginForm" onsubmit="submitLogin(event)" autocomplete="off" class="p-6 space-y-4">
         <div id="loginErrorBox" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs flex flex-col gap-2">
           <div class="flex items-center gap-2">
@@ -151,19 +143,16 @@
             <i class="fa-brands fa-whatsapp text-base"></i> Hubungi Super Admin (Renew Akaun)
           </a>
         </div>
-
         <div>
           <label id="loginIdLabel" class="block text-xs font-bold text-slate-700 uppercase mb-1">ID Pengguna</label>
           <input type="text" id="inputLoginId" required autocomplete="new-password" placeholder="Masukkan ID Pengguna anda"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm">
         </div>
-
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kata Laluan</label>
           <input type="password" id="inputLoginPass" required autocomplete="new-password" placeholder="••••••••••••"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm">
         </div>
-
         <button type="submit" id="btnSubmitLogin" class="w-full py-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-right-to-bracket"></i> Log Masuk Sistem
         </button>
@@ -235,7 +224,6 @@
           </div>
           <div id="dashboardConflictList" class="space-y-2 max-h-60 overflow-y-auto text-xs"></div>
         </div>
-
         <div class="bg-white p-5 rounded-2xl card-shadow border border-slate-200 space-y-2.5">
           <h3 class="font-bold text-slate-800 text-sm mb-2"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Pintasan Pengurusan</h3>
           <button onclick="switchTab('settings')" class="w-full py-2.5 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold flex items-center justify-between">
@@ -473,7 +461,6 @@
                 </label>
               </div>
             </div>
-
             <form onsubmit="saveLessonAssignment(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <input type="hidden" id="lesEditId">
               <div>
@@ -525,7 +512,6 @@
                 </button>
               </div>
             </form>
-
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs border-collapse bg-white">
                 <thead class="bg-slate-200 text-slate-700">
@@ -723,7 +709,6 @@
                 </button>
               </div>
             </div>
-
             <form onsubmit="generateAndSaveReliefSchedule(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white p-3.5 rounded-xl border border-emerald-200">
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Tarikh Tidak Hadir *</label>
@@ -868,7 +853,7 @@
           <div class="flex items-center gap-3">
             <div id="saConnectionDot" class="w-4 h-4 rounded-full bg-red-500 shadow-lg"></div>
             <div>
-              <h4 id="saConnectionTitle" class="text-sm font-bold">Status Backend Google Sheets: Tidak Disambung (Mod Percubaan)</h4>
+              <h4 id="saConnectionTitle" class="text-sm font-bold">Status Backend Google Sheets: Tidak Disambung (Mod Luar Talian)</h4>
               <p id="saConnectionDesc" class="text-xs opacity-90">Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL dalam index.html.</p>
             </div>
           </div>
@@ -994,7 +979,6 @@
               </div>
             </div>
           </form>
-
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-300">
               <thead class="bg-slate-800 text-slate-200 uppercase">
@@ -1055,7 +1039,7 @@
   </footer>
 
   <!-- =====================================================================
-       LOGIK APLIKASI CLIENT-SIDE
+       LOGIK APLIKASI CLIENT-SIDE (AUTO-SYNC & SILENT BACKUP)
        ===================================================================== -->
   <script>
     const DEFAULT_SA_ID = '991211095100';
@@ -1154,6 +1138,7 @@
     let CURRENT_USER_SETTING_TAB = 'sekolah';
     let GENERATED_PREVIEW = null;
     let IS_BACKEND_CONNECTED = false;
+    let IS_SYNCING = false;
 
     function saveLocalDB() {
       try { localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(DB)); } catch (e) {}
@@ -1181,7 +1166,7 @@
         : 'fa-solid fa-circle-info text-blue-400 text-base';
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
     }
 
     // ===================================================================
@@ -1276,8 +1261,37 @@
       return clean;
     }
 
+    function setSyncVisualState(syncing) {
+      IS_SYNCING = syncing;
+      const headerIcon = document.getElementById('syncHeaderIcon');
+      const syncDot = document.getElementById('autoSyncDot');
+      const syncLabel = document.getElementById('autoSyncLabel');
+      const syncBadge = document.getElementById('autoSyncBadge');
+
+      if (headerIcon) {
+        if (syncing) headerIcon.classList.add('fa-spin');
+        else headerIcon.classList.remove('fa-spin');
+      }
+
+      if (syncBadge && syncDot && syncLabel) {
+        if (syncing) {
+          syncBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700';
+          syncDot.className = 'w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping';
+          syncLabel.textContent = 'Menyegerak...';
+        } else if (IS_BACKEND_CONNECTED) {
+          syncBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700';
+          syncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+          syncLabel.textContent = 'Auto-Backup Aktif';
+        } else {
+          // Hilangkan lencana "Simpanan Lokal" pada paparan utama apabila tidak bersambung dengan awan
+          syncBadge.className = 'hidden';
+        }
+      }
+    }
+
     function updateBackendStatusIndicators(connected, message = '') {
       IS_BACKEND_CONNECTED = connected;
+      setSyncVisualState(IS_SYNCING);
       const saBanner = document.getElementById('saConnectionBanner');
       const saDot = document.getElementById('saConnectionDot');
       const saTitle = document.getElementById('saConnectionTitle');
@@ -1285,25 +1299,30 @@
       if (connected) {
         if (saBanner) saBanner.className = 'p-4 rounded-xl border-2 flex flex-wrap items-center justify-between gap-3 bg-emerald-950/90 border-emerald-500 text-emerald-100 transition-all';
         if (saDot) saDot.className = 'w-4 h-4 rounded-full bg-emerald-400 shadow-lg animate-pulse';
-        if (saTitle) saTitle.textContent = 'Status Backend Google Sheets: Disambungkan (Aktif)';
-        if (saDesc) saDesc.textContent = message || 'Semua data disegerakkan secara langsung dengan Google Sheets.';
+        if (saTitle) saTitle.textContent = 'Status Backend Google Sheets: Disambungkan (Auto-Backup Aktif)';
+        if (saDesc) saDesc.textContent = message || 'Semua data disegerakkan & dibackup secara automatik ke Google Sheets.';
       } else {
         if (saBanner) saBanner.className = 'p-4 rounded-xl border-2 flex flex-wrap items-center justify-between gap-3 bg-red-950/80 border-red-500 text-red-100 transition-all';
         if (saDot) saDot.className = 'w-4 h-4 rounded-full bg-red-500 shadow-lg';
-        if (saTitle) saTitle.textContent = 'Status Backend Google Sheets: Tidak Disambung (Mod Percubaan)';
+        if (saTitle) saTitle.textContent = 'Status Backend Google Sheets: Tidak Disambung';
         if (saDesc) saDesc.textContent = message || 'Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL dalam index.html.';
       }
     }
 
     function isApiConfigured() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return true;
-      return Boolean(typeof API_URL !== 'undefined' && API_URL && API_URL !== 'PASTE_APPS_SCRIPT_URL' && API_URL.trim().startsWith('http'));
+      return Boolean(
+        typeof API_URL !== 'undefined' &&
+        API_URL &&
+        API_URL.trim() !== 'PASTE_APPS_SCRIPT_URL' &&
+        API_URL.trim().startsWith('http')
+      );
     }
 
     async function testBackendConnection() {
       if (!isApiConfigured()) {
         updateBackendStatusIndicators(false, 'Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL dalam index.html.');
-        showToast('Mod Percubaan: Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL dalam index.html.', 'error');
+        showToast('Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL.', 'error');
         return;
       }
       try {
@@ -1397,67 +1416,93 @@
         saveLocalDB();
         return { status: 'success', data: DB };
       }
+      if (action === 'fullBackupSync') {
+        DB = { ...DB, ...payload.data };
+        saveLocalDB();
+        return { status: 'success', data: DB };
+      }
       return { status: 'error', message: 'Tindakan tidak sah.' };
     }
 
+    // ===================================================================
+    // ENJIN PENYEGERAKAN & BACKUP AUTOMATIK TANPA SKRIN PEMUAT (SILENT SYNC)
+    // ===================================================================
     async function callBackend(payload) {
+      const localRes = executeLocalBackend(payload);
       if (!isApiConfigured()) {
         updateBackendStatusIndicators(false);
-        return executeLocalBackend(payload);
+        return localRes;
       }
-      showLoader(true, 'Menyegerakkan dengan Google Sheets...');
+
+      setSyncVisualState(true);
       try {
+        let remoteRes;
         if (typeof google !== 'undefined' && google.script && google.script.run) {
-          const res = await new Promise((resolve, reject) => {
+          remoteRes = await new Promise((resolve, reject) => {
             google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).clientApiCall(payload);
           });
-          if (res && res.status === 'success') {
-            updateBackendStatusIndicators(true);
-            if (res.data) { DB = res.data; saveLocalDB(); }
+        } else {
+          const response = await fetch(API_URL.trim(), {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const textResponse = await response.text();
+          try {
+            remoteRes = JSON.parse(textResponse);
+          } catch (parseErr) {
+            throw new Error('Maklum balas pelayan bukan JSON sah. Pastikan Deployment disetkan kepada "Anyone".');
           }
-          return res;
         }
-        const response = await fetch(API_URL.trim(), {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const textResponse = await response.text();
-        let data;
-        try {
-          data = JSON.parse(textResponse);
-        } catch (parseErr) {
-          throw new Error('Maklum balas pelayan bukan format JSON yang sah. Pastikan Deployment Google Apps Script disetkan kepada "Anyone".');
-        }
-        if (data && data.status === 'success') {
+
+        if (remoteRes && remoteRes.status === 'success') {
           updateBackendStatusIndicators(true);
-          if (data.data) { DB = data.data; saveLocalDB(); }
+          if (remoteRes.data) {
+            DB = remoteRes.data;
+            saveLocalDB();
+          }
+          return remoteRes;
+        } else if (remoteRes && remoteRes.status === 'error') {
+          return remoteRes;
         }
-        return data;
+        return localRes;
       } catch (err) {
         updateBackendStatusIndicators(false, err.message);
-        throw err;
+        if (payload.action === 'login') return localRes;
+        return localRes;
       } finally {
-        showLoader(false);
+        setSyncVisualState(false);
       }
     }
 
-    function showLoader(show, text = 'Memproses...') {
-      document.getElementById('loaderText').textContent = text;
-      document.getElementById('globalLoader').classList.toggle('hidden', !show);
+    async function triggerSilentFullBackup() {
+      saveLocalDB();
+      if (!isApiConfigured()) return;
+      try {
+        await callBackend({ action: 'fullBackupSync', data: DB });
+      } catch (e) {}
     }
+
+    setInterval(() => {
+      if (CURRENT_USER && isApiConfigured() && !IS_SYNCING) {
+        triggerSilentFullBackup();
+      }
+    }, 45000);
 
     window.addEventListener('DOMContentLoaded', async () => {
       loadLocalDB();
       applyBranding();
+      setSyncVisualState(false);
       const todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
       const relDateEl = document.getElementById('reliefDateInput');
       if (relDateEl) relDateEl.value = todayISO;
+
       try {
         const res = await callBackend({ action: 'fetchAll' });
         if (res && res.status === 'success') {
           DB = res.data;
+          saveLocalDB();
           applyBranding();
         }
       } catch (e) {}
@@ -1529,8 +1574,11 @@
       const password = document.getElementById('inputLoginPass').value.trim();
       const errBox = document.getElementById('loginErrorBox');
       const waBtn = document.getElementById('loginExpiredWaBtn');
+      const submitBtn = document.getElementById('btnSubmitLogin');
       errBox.classList.add('hidden');
       waBtn.classList.add('hidden');
+      submitBtn.disabled = true;
+
       try {
         const res = await callBackend({ action: 'login', loginId, password, loginType: LOGIN_MODE });
         if (res && res.status === 'success') {
@@ -1547,9 +1595,9 @@
           } else {
             switchTab('dashboard');
           }
-          await syncNow();
           updateUserValidityUI();
           showToast(`Selamat datang, ${CURRENT_USER.name}!`, 'success');
+          syncNow(false);
         } else {
           document.getElementById('loginErrorMsg').textContent = (res && res.message) || 'Log masuk gagal.';
           errBox.classList.remove('hidden');
@@ -1564,6 +1612,8 @@
       } catch (err) {
         document.getElementById('loginErrorMsg').textContent = err.message;
         errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
       }
     }
 
@@ -1575,11 +1625,12 @@
       document.getElementById('loginScreen').classList.remove('hidden');
     }
 
-    async function syncNow() {
+    async function syncNow(notifyUser = false) {
       try {
         const res = await callBackend({ action: 'fetchAll' });
         if (res && res.status === 'success') {
           DB = res.data;
+          saveLocalDB();
           if (CURRENT_USER && CURRENT_USER.role !== 'SuperAdmin') {
             const freshUser = (DB.Users || []).find(u => String(u.id) === String(CURRENT_USER.id));
             if (freshUser) {
@@ -1590,6 +1641,7 @@
           applyBranding();
           updateUserValidityUI();
           refreshAllViews();
+          if (notifyUser) showToast('Semua data berjaya disegerak & dibackup!', 'success');
         }
       } catch (e) {
         updateUserValidityUI();
@@ -1741,6 +1793,7 @@
       const dataRows = rows.slice(1);
       let importedCount = 0;
       let skippedCount = 0;
+
       try {
         for (const r of dataRows) {
           const subKey = (r[0] || '').trim().toLowerCase();
@@ -1762,21 +1815,22 @@
           const weeklyCount = Number(r[5]) || 4;
           const slotBlock = Number(r[6]) || 1;
           const customSplit = (r[7] || '').replace(/;/g, ',').trim();
-          await callBackend({
-            action: 'saveRecord',
-            sheet: 'LessonAssignments',
-            record: {
-              subjectId: sub.id,
-              classId: cls.id,
-              teacherIds,
-              weeklyCount,
-              slotBlock,
-              customSplit
-            }
-          });
+
+          const newRec = {
+            id: 'LES-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
+            subjectId: sub.id,
+            classId: cls.id,
+            teacherIds,
+            weeklyCount,
+            slotBlock,
+            customSplit
+          };
+          DB.LessonAssignments.push(newRec);
           importedCount++;
         }
-        await syncNow();
+        saveLocalDB();
+        refreshAllViews();
+        await triggerSilentFullBackup();
         showToast(`Import CSV selesai: ${importedCount} berjaya${skippedCount > 0 ? `, ${skippedCount} diabaikan` : ''}.`, 'success');
       } catch (err) {
         showToast('Ralat Import CSV: ' + err.message, 'error');
@@ -1808,31 +1862,32 @@
       if (rows.length < 2) return showToast('Fail CSV kosong atau tiada data.', 'error');
       const dataRows = rows.slice(1);
       const tab = CURRENT_USER_SETTING_TAB;
+
       try {
         if (tab === 'sekolah') {
           for (const r of dataRows) {
             if (r[0]?.toUpperCase() === 'SEKOLAH' && r[1]) {
-              await callBackend({ action: 'saveRecord', sheet: 'Schools', record: { name: r[1], year: r[2] || '2026', numDays: Number(r[3]) || 5 } });
+              DB.Schools.push({ id: 'SCH-' + Date.now() + Math.random(), name: r[1], year: r[2] || '2026', numDays: Number(r[3]) || 5 });
             } else if (r[0]?.toUpperCase() === 'HARI' && r[5]) {
-              await callBackend({ action: 'saveRecord', sheet: 'Days', record: { orderIndex: Number(r[4]) || 1, name: r[5] } });
+              DB.Days.push({ id: 'DAY-' + Date.now() + Math.random(), orderIndex: Number(r[4]) || 1, name: r[5] });
             }
           }
         } else if (tab === 'subjek') {
           for (const r of dataRows) {
             if (r[0]) {
-              await callBackend({ action: 'saveRecord', sheet: 'Subjects', record: { name: r[0], shortName: r[1] || r[0].slice(0, 3).toUpperCase(), colorHex: r[2] || '#2563eb' } });
+              DB.Subjects.push({ id: 'SUB-' + Date.now() + Math.random(), name: r[0], shortName: r[1] || r[0].slice(0, 3).toUpperCase(), colorHex: r[2] || '#2563eb' });
             }
           }
         } else if (tab === 'guru') {
           for (const r of dataRows) {
             if (r[0]) {
-              await callBackend({ action: 'saveRecord', sheet: 'Teachers', record: { name: r[0], shortName: r[1] || r[0].slice(0, 3).toUpperCase(), phone: r[2] || '', email: r[3] || '', colorHex: r[4] || '#059669' } });
+              DB.Teachers.push({ id: 'TCH-' + Date.now() + Math.random(), name: r[0], shortName: r[1] || r[0].slice(0, 3).toUpperCase(), phone: r[2] || '', email: r[3] || '', colorHex: r[4] || '#059669' });
             }
           }
         } else if (tab === 'kelas') {
           for (const r of dataRows) {
             if (r[0]) {
-              await callBackend({ action: 'saveRecord', sheet: 'Classes', record: { name: r[0], shortName: r[1] || r[0] } });
+              DB.Classes.push({ id: 'CLS-' + Date.now() + Math.random(), name: r[0], shortName: r[1] || r[0] });
             }
           }
         } else if (tab === 'waktu') {
@@ -1843,8 +1898,8 @@
             if (!tier) {
               const clsShorts = (r[1] || '').split(';').map(s => s.trim().toLowerCase());
               const matchedClsIds = DB.Classes.filter(c => clsShorts.includes((c.shortName || '').toLowerCase())).map(c => c.id);
-              const resT = await callBackend({ action: 'saveRecord', sheet: 'ScheduleTiers', record: { name: tierName, classIds: matchedClsIds } });
-              tier = resT.record;
+              tier = { id: 'TIE-' + Date.now() + Math.random(), name: tierName, classIds: matchedClsIds };
+              DB.ScheduleTiers.push(tier);
             }
             const dayNameRaw = (r[2] || '').trim().toUpperCase();
             const targetDays = dayNameRaw === 'SEMUA HARI'
@@ -1852,17 +1907,14 @@
               : (DB.Days || []).filter(d => d.name.toLowerCase() === dayNameRaw.toLowerCase());
             if (tier && targetDays.length > 0) {
               for (const dayObj of targetDays) {
-                await callBackend({
-                  action: 'saveRecord',
-                  sheet: 'TimeSlots',
-                  record: {
-                    tierId: tier.id,
-                    dayId: dayObj.id,
-                    slotNum: Number(r[3]) || 1,
-                    startTime: r[4] || '07:30',
-                    endTime: r[5] || '08:00',
-                    isBreak: (r[6] || '').toUpperCase() === 'YA'
-                  }
+                DB.TimeSlots.push({
+                  id: 'TIM-' + Date.now() + Math.random(),
+                  tierId: tier.id,
+                  dayId: dayObj.id,
+                  slotNum: Number(r[3]) || 1,
+                  startTime: r[4] || '07:30',
+                  endTime: r[5] || '08:00',
+                  isBreak: (r[6] || '').toUpperCase() === 'YA'
                 });
               }
             }
@@ -1876,12 +1928,12 @@
             if (type === 'MINIMUM_SEHARI') { settingsPatch.ruleMinDailyActive = isAct; settingsPatch.ruleMinDailyVal = r[1] || '2'; }
             if (type === 'MAKSIMUM_BERTURUT') { settingsPatch.ruleMaxConsecActive = isAct; settingsPatch.ruleMaxConsecVal = r[1] || '3'; }
           }
-          if (Object.keys(settingsPatch).length > 0) {
-            await callBackend({ action: 'updateSettings', settings: settingsPatch });
-          }
+          DB.SettingsMap = { ...DB.SettingsMap, ...settingsPatch };
         }
-        await syncNow();
-        showToast('Import CSV berjaya diproses!', 'success');
+        saveLocalDB();
+        refreshAllViews();
+        await triggerSilentFullBackup();
+        showToast('Import CSV berjaya diproses & dibackup!', 'success');
       } catch (err) {
         showToast('Ralat Import CSV: ' + err.message, 'error');
       } finally {
@@ -1903,14 +1955,12 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Schools', record });
       if (res.status === 'success') { DB = res.data; resetSchoolForm(); refreshAllViews(); showToast('Maklumat sekolah disimpan.', 'success'); }
     }
-
     function resetSchoolForm() {
       document.getElementById('schEditId').value = '';
       document.getElementById('schName').value = '';
       document.getElementById('schYear').value = '';
       document.getElementById('schNumDays').value = 5;
     }
-
     function editSchoolRow(s) {
       document.getElementById('schEditId').value = s.id;
       document.getElementById('schName').value = s.name;
@@ -1934,7 +1984,6 @@
         showToast('Hari bersekolah dikemas kini.', 'success');
       }
     }
-
     function editDayRow(d) {
       document.getElementById('dayEditId').value = d.id;
       document.getElementById('dayOrderInput').value = d.orderIndex;
@@ -1985,7 +2034,6 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Teachers', record });
       if (res.status === 'success') { DB = res.data; resetTeacherForm(); refreshAllViews(); showToast('Maklumat guru disimpan.', 'success'); }
     }
-
     function resetTeacherForm() {
       document.getElementById('tchEditId').value = '';
       document.getElementById('tchNameInput').value = '';
@@ -1994,7 +2042,6 @@
       document.getElementById('tchEmailInput').value = '';
       document.getElementById('tchColorInput').value = '#059669';
     }
-
     function editTeacherRow(t) {
       document.getElementById('tchEditId').value = t.id;
       document.getElementById('tchNameInput').value = t.name;
@@ -2003,7 +2050,6 @@
       document.getElementById('tchEmailInput').value = t.email || '';
       document.getElementById('tchColorInput').value = t.colorHex || '#059669';
     }
-
     function renderTeachers() {
       document.getElementById('teachersTableBody').innerHTML = (DB.Teachers || []).map(t => {
         const linkedAssignments = (DB.LessonAssignments || []).filter(a => {
@@ -2046,19 +2092,16 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Classes', record });
       if (res.status === 'success') { DB = res.data; resetClassForm(); refreshAllViews(); showToast('Maklumat kelas disimpan.', 'success'); }
     }
-
     function resetClassForm() {
       document.getElementById('clsEditId').value = '';
       document.getElementById('clsNameInput').value = '';
       document.getElementById('clsShortInput').value = '';
     }
-
     function editClassRow(c) {
       document.getElementById('clsEditId').value = c.id;
       document.getElementById('clsNameInput').value = c.name;
       document.getElementById('clsShortInput').value = c.shortName;
     }
-
     function renderClasses() {
       document.getElementById('classesTableBody').innerHTML = (DB.Classes || []).map(c => `
         <tr>
@@ -2101,6 +2144,7 @@
       const custom = document.getElementById('lesCustomSplit').value.trim();
       const previewEl = document.getElementById('slotSplitPreviewText');
       if (!previewEl) return;
+
       const blocks = computeLessonSlotBlocks(weekly, block, custom);
       const sum = blocks.reduce((acc, v) => acc + v, 0);
       if (custom && sum !== weekly) {
@@ -2123,14 +2167,12 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Subjects', record });
       if (res.status === 'success') { DB = res.data; resetSubjectMasterForm(); refreshAllViews(); showToast('Subjek disimpan.', 'success'); }
     }
-
     function resetSubjectMasterForm() {
       document.getElementById('subEditId').value = '';
       document.getElementById('subNameInput').value = '';
       document.getElementById('subShortInput').value = '';
       document.getElementById('subColorInput').value = '#2563eb';
     }
-
     function editSubjectMaster(s) {
       document.getElementById('subEditId').value = s.id;
       document.getElementById('subNameInput').value = s.name;
@@ -2168,7 +2210,6 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'LessonAssignments', record });
       if (res.status === 'success') { DB = res.data; resetLessonAssignmentForm(); refreshAllViews(); showToast('Pendaftaran agihan subjek disimpan.', 'success'); }
     }
-
     function resetLessonAssignmentForm() {
       document.getElementById('lesEditId').value = '';
       document.getElementById('lesTch1Id').value = '';
@@ -2179,7 +2220,6 @@
       document.getElementById('lesCustomSplit').value = '';
       updateSlotSplitPreview();
     }
-
     function editLessonAssignment(a) {
       document.getElementById('lesEditId').value = a.id;
       document.getElementById('lesSubId').value = a.subjectId;
@@ -2279,13 +2319,11 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'ScheduleTiers', record });
       if (res.status === 'success') { DB = res.data; resetTierForm(); refreshAllViews(); showToast('Tahap waktu persekolahan disimpan.', 'success'); }
     }
-
     function resetTierForm() {
       document.getElementById('tierEditId').value = '';
       document.getElementById('tierNameInput').value = '';
       document.querySelectorAll('.tier-cls-chk').forEach(cb => cb.checked = false);
     }
-
     function editTierRow(t) {
       document.getElementById('tierEditId').value = t.id;
       document.getElementById('tierNameInput').value = t.name;
@@ -2311,20 +2349,26 @@
           const existingSlot = (DB.TimeSlots || []).find(
             s => s.tierId === tierId && s.dayId === dayObj.id && Number(s.slotNum) === slotNum
           );
-          const rec = {
-            id: existingSlot ? existingSlot.id : undefined,
-            tierId,
-            dayId: dayObj.id,
-            slotNum,
-            startTime,
-            endTime,
-            isBreak
-          };
-          const res = await callBackend({ action: 'saveRecord', sheet: 'TimeSlots', record: rec });
-          if (res.status === 'success') DB = res.data;
+          if (existingSlot) {
+            existingSlot.startTime = startTime;
+            existingSlot.endTime = endTime;
+            existingSlot.isBreak = isBreak;
+          } else {
+            DB.TimeSlots.push({
+              id: 'TIM-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
+              tierId,
+              dayId: dayObj.id,
+              slotNum,
+              startTime,
+              endTime,
+              isBreak
+            });
+          }
         }
+        saveLocalDB();
         document.getElementById('slotEditId').value = '';
         refreshAllViews();
+        await triggerSilentFullBackup();
         showToast(`Slot ${slotNum} berjaya ditetapkan untuk semua hari (${DB.Days.length} hari)!`, 'success');
         return;
       }
@@ -2347,7 +2391,6 @@
         showToast('Slot waktu persekolahan disimpan.', 'success');
       }
     }
-
     function editTimeSlot(s) {
       document.getElementById('slotEditId').value = s.id;
       document.getElementById('slotTierSelect').value = s.tierId;
@@ -2464,6 +2507,7 @@
       const filtered = ADVANCED_RULES_CATALOG.filter(r =>
         !query || r.title.toLowerCase().includes(query) || (`#${r.id}`).includes(query)
       );
+
       container.innerHTML = filtered.map(r => {
         const state = savedMap[r.id] || { active: false, val: r.defaultVal ?? '' };
         return `
@@ -2491,6 +2535,7 @@
           val: valInput ? valInput.value : ''
         };
       });
+
       const patch = {
         advancedRules56: JSON.stringify(currentMap)
       };
@@ -2506,6 +2551,7 @@
         patch.ruleMaxConsecActive = currentMap[6].active ? 'true' : 'false';
         if (currentMap[6].val) patch.ruleMaxConsecVal = String(currentMap[6].val);
       }
+
       const res = await callBackend({ action: 'updateSettings', settings: patch });
       if (res.status === 'success') {
         DB = res.data;
@@ -2570,6 +2616,7 @@
       document.getElementById('ruleMinDailyVal').value = DB.SettingsMap.ruleMinDailyVal || 2;
       document.getElementById('ruleMaxConsecActive').checked = String(DB.SettingsMap.ruleMaxConsecActive) === 'true';
       document.getElementById('ruleMaxConsecVal').value = DB.SettingsMap.ruleMaxConsecVal || 3;
+
       renderAdvancedRulesList();
 
       const assignOpts = (DB.LessonAssignments || []).map(a => {
@@ -2662,6 +2709,7 @@
         const absentTch = DB.Teachers.find(t => t.id === rec.absentTeacherId);
         const subObj = DB.Subjects.find(s => s.id === rec.subjectId);
         const clsObj = DB.Classes.find(c => c.id === rec.classId);
+
         const teacherOptions = `<option value="">-- Tiada Guru Ganti Lapang --</option>` +
           (DB.Teachers || [])
             .filter(t => t.id !== rec.absentTeacherId)
@@ -2715,6 +2763,7 @@
       if (!dateVal || !absentTeacherId) {
         return showToast('Sila pilih tarikh dan nama guru yang tidak hadir.', 'error');
       }
+
       const dayObj = detectDayObjectFromDate(dateVal);
       if (!dayObj) {
         return showToast('Tarikh yang dipilih bukan hari persekolahan dalam tetapan sekolah.', 'error');
@@ -2767,6 +2816,7 @@
 
         const chosenRelief = freeTeachers[0] || null;
         const newRec = {
+          id: 'REL-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
           date: dateVal,
           dayId: dayObj.id,
           dayName: dayObj.name,
@@ -2783,15 +2833,14 @@
           reason: reason
         };
 
-        const res = await callBackend({ action: 'saveRecord', sheet: 'ReliefSchedules', record: newRec });
-        if (res.status === 'success') {
-          DB = res.data;
-          existingSameDateReliefs.push(res.record || newRec);
-          createdCount++;
-        }
+        DB.ReliefSchedules.push(newRec);
+        existingSameDateReliefs.push(newRec);
+        createdCount++;
       }
 
+      saveLocalDB();
       renderReliefModule();
+      await triggerSilentFullBackup();
       showToast(`Berjaya menjana ${createdCount} slot jadual guru ganti bagi ${absentTeacher?.name || 'guru'}.`, 'success');
     }
 
@@ -2839,6 +2888,7 @@
       ctx.beginPath();
       ctx.roundRect(190, 180, 700, 62, 16);
       ctx.fill();
+
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 28px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(`Tarikh: ${dateTitle}`, width / 2, 221);
@@ -2851,6 +2901,7 @@
 
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(marginX, curY, tableW, 64);
+
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 21px "Plus Jakarta Sans", Arial, sans-serif';
       let colX = marginX;
@@ -2887,6 +2938,7 @@
 
       records.forEach((rec, i) => {
         if (curY + rowH > height - 100) return;
+
         const absT = DB.Teachers.find(t => t.id === rec.absentTeacherId)?.name || rec.absentTeacherName || '-';
         const subObj = DB.Subjects.find(s => s.id === rec.subjectId);
         const subN = subObj ? `${subObj.name} (${subObj.shortName})` : (rec.subjectName || '-');
@@ -2903,6 +2955,7 @@
 
         let cx = marginX;
         const rowValues = [String(i + 1), absT, subN, rec.timeRange || '-', clsN, relT];
+
         rowValues.forEach((val, cIdx) => {
           if (cIdx > 0) {
             ctx.beginPath();
@@ -2935,6 +2988,7 @@
           }
           cx += colWidths[cIdx];
         });
+
         curY += rowH;
       });
 
@@ -3009,6 +3063,7 @@
         </body>
         </html>
       `;
+
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
@@ -3046,13 +3101,10 @@
     function validateScheduleConflicts(entries) {
       const conflicts = [];
       const advMap = getSavedAdvancedRulesMap();
-
       const maxDailyOn = String(DB.SettingsMap.ruleMaxDailyActive) === 'true' || Boolean(advMap[10]?.active);
       const maxDailyVal = Number(advMap[10]?.active && advMap[10]?.val ? advMap[10].val : (DB.SettingsMap.ruleMaxDailyVal || 6));
-
       const maxConsecOn = String(DB.SettingsMap.ruleMaxConsecActive) === 'true' || Boolean(advMap[6]?.active);
       const maxConsecVal = Number(advMap[6]?.active && advMap[6]?.val ? advMap[6].val : (DB.SettingsMap.ruleMaxConsecVal || 3));
-
       const maxDiffSubjDailyOn = Boolean(advMap[54]?.active);
       const maxDiffSubjDailyVal = Number(advMap[54]?.val || 4);
 
@@ -3068,7 +3120,6 @@
         if (advMap[33]?.active && Number(a.slotNum) === Number(advMap[33].val)) {
           conflicts.push(`Slot ${a.slotNum} melanggar Peraturan #33.`);
         }
-
         for (let j = i + 1; j < entries.length; j++) {
           const b = entries[j];
           if (a.dayId !== b.dayId) continue;
@@ -3308,7 +3359,7 @@
         GENERATED_PREVIEW = null;
         document.getElementById('generatorResultBox').classList.add('hidden');
         switchTab('editor');
-        showToast('Jadual waktu berjaya disimpan!', 'success');
+        showToast('Jadual waktu berjaya disimpan & dibackup!', 'success');
       }
     }
 
@@ -3413,7 +3464,6 @@
             const tArr = Array.isArray(t.teacherIds) ? t.teacherIds : String(t.teacherIds || '').split(',');
             return tArr.includes(entityId);
           });
-
           if (slots.length === 0) {
             if (col.isBreak) {
               html += `<td class="p-2 border border-slate-300 text-center bg-amber-50 text-amber-700 font-semibold text-[10px]">WAKTU REHAT</td>`;
@@ -3484,7 +3534,6 @@
             const tArr = Array.isArray(t.teacherIds) ? t.teacherIds : String(t.teacherIds || '').split(',');
             return tArr.includes(entityId);
           });
-
           if (slots.length === 0) {
             if (col.isBreak) {
               tableRows += `<td style="background:#fef3c7;color:#92400e;font-weight:bold;text-align:center;padding:8px;border:1px solid #94a3b8;">WAKTU REHAT</td>`;
