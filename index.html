@@ -28,15 +28,14 @@
        const API_URL = "PASTE_APPS_SCRIPT_URL";
        ===================================================================== -->
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxaktfS1oywCw_D2EFHj9gTDLQQlRu3DwLWMnUNun2NkSlRS4jTR8R1G2Fg7DD8ROYL/exec";
+    // Sila gantikan "PASTE_APPS_SCRIPT_URL" di bawah dengan URL Web App Google Apps Script anda
+    const API_URL = "https://script.google.com/macros/s/AKfycbzFRJDFzvrSvwHEJe2ULkMddj6T33YgDBIlBQaOBazgtMAUT7BFAKr4_PaGiGx0g7Tm9A/exec";
   </script>
-
   <!-- NOTIFIKASI TOAST -->
   <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs transition-all">
     <i id="toastIcon" class="fa-solid fa-circle-info text-blue-400 text-base"></i>
     <span id="toastMessage" class="font-medium">Mesej sistem</span>
   </div>
-
   <!-- MODAL PENGESAHAN -->
   <div id="confirmModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
@@ -53,7 +52,6 @@
       </div>
     </div>
   </div>
-
   <!-- HEADER UTAMA -->
   <header class="bg-slate-900 text-white shadow-md no-print sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -73,7 +71,6 @@
           <p class="text-xs text-slate-300">Sistem Pengurusan Jadual Waktu Sekolah</p>
         </div>
       </div>
-
       <div class="flex items-center gap-4 bg-slate-800/90 px-4 py-2 rounded-xl border border-slate-700">
         <div class="text-right">
           <div id="malaysiaDate" class="text-xs text-blue-300 font-medium">Memuatkan tarikh...</div>
@@ -81,7 +78,6 @@
         </div>
         <i class="fa-regular fa-clock text-blue-400 text-xl"></i>
       </div>
-
       <div id="userHeaderControls" class="hidden flex flex-wrap items-center gap-2">
         <div id="userValidityBadge" class="hidden items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-xs">
           <div>
@@ -109,7 +105,6 @@
       </div>
     </div>
   </header>
-
   <!-- =====================================================================
        SKRIN LOG MASUK
        ===================================================================== -->
@@ -159,7 +154,6 @@
       </form>
     </div>
   </main>
-
   <!-- =====================================================================
        RUANG KERJA UTAMA APLIKASI
        ===================================================================== -->
@@ -185,7 +179,6 @@
         </button>
       </div>
     </nav>
-
     <!-- ===================================================================
          1. MODUL DASHBOARD (PENGGUNA)
          =================================================================== -->
@@ -213,7 +206,6 @@
           <h3 id="dashTimetableCount" class="text-2xl font-bold text-emerald-700 mt-1">0</h3>
         </div>
       </div>
-
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 bg-white p-5 rounded-2xl card-shadow border border-slate-200">
           <div class="flex items-center justify-between mb-3">
@@ -238,7 +230,6 @@
         </div>
       </div>
     </section>
-
     <!-- ===================================================================
          2. MODUL TETAPAN PENGGUNA (URUTAN 1 HINGGA 7)
          =================================================================== -->
@@ -258,7 +249,6 @@
           <i class="fa-brands fa-whatsapp text-base"></i> Renew Aktif Akaun (WhatsApp)
         </a>
       </div>
-
       <div class="bg-white p-4 rounded-2xl card-shadow border border-slate-200">
         <!-- Sub-Tab Tetapan Pengguna -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
@@ -281,7 +271,6 @@
             </label>
           </div>
         </div>
-
         <!-- SUB-TAB 1: SEKOLAH & HARI -->
         <div id="ustab-sekolah" class="us-tab-panel pt-4 space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -322,7 +311,6 @@
                 </table>
               </div>
             </div>
-
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
               <h4 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-calendar-week mr-1.5 text-emerald-700"></i> Senarai Nama Hari Bersekolah</h4>
               <form onsubmit="saveDayRecord(event)" class="grid grid-cols-3 gap-2">
@@ -346,7 +334,6 @@
             </div>
           </div>
         </div>
-
         <!-- SUB-TAB 2: MAKLUMAT GURU -->
         <div id="ustab-guru" class="us-tab-panel hidden pt-4 space-y-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -384,7 +371,6 @@
             </table>
           </div>
         </div>
-
         <!-- SUB-TAB 3: MAKLUMAT KELAS -->
         <div id="ustab-kelas" class="us-tab-panel hidden pt-4 space-y-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -412,7 +398,6 @@
             </table>
           </div>
         </div>
-
         <!-- SUB-TAB 4: SUBJEK & AGIHAN -->
         <div id="ustab-subjek" class="us-tab-panel hidden pt-4 space-y-6">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -444,7 +429,6 @@
               </table>
             </div>
           </div>
-
           <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -529,7 +513,6 @@
             </div>
           </div>
         </div>
-
         <!-- SUB-TAB 5: WAKTU PERSEKOLAHAN -->
         <div id="ustab-waktu" class="us-tab-panel hidden pt-4 space-y-5">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -553,7 +536,6 @@
               </div>
             </form>
           </div>
-
           <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-3">
             <h4 class="font-bold text-purple-950 text-sm"><i class="fa-solid fa-clock mr-1.5 text-purple-700"></i> B. Tambah / Sunting Slot Waktu dalam Jadual Tahap</h4>
             <form onsubmit="saveTimeSlotRecord(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
@@ -588,7 +570,6 @@
           </div>
           <div id="schoolHoursTablesContainer" class="space-y-4"></div>
         </div>
-
         <!-- SUB-TAB 6: PERATURAN -->
         <div id="ustab-peraturan" class="us-tab-panel hidden pt-4 space-y-5">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
@@ -625,7 +606,6 @@
               </div>
             </div>
           </div>
-
           <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -641,7 +621,6 @@
             </div>
             <div id="advancedRules56Container" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
           </div>
-
           <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-3">
             <h4 class="font-bold text-amber-950 text-sm"><i class="fa-solid fa-thumbtack mr-1.5 text-amber-700"></i> C. Peraturan Khusus Secara Manual (Penetapan Masa Mengikut Slot Dipilih)</h4>
             <form onsubmit="saveCustomRule(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
@@ -691,7 +670,6 @@
             </div>
           </div>
         </div>
-
         <!-- SUB-TAB 7: GURU GANTI -->
         <div id="ustab-guruganti" class="us-tab-panel hidden pt-4 space-y-5">
           <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-4">
@@ -729,7 +707,6 @@
                 </button>
               </div>
             </form>
-
             <div class="bg-white rounded-xl border border-slate-300 overflow-hidden">
               <div class="bg-slate-100 px-3.5 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-800" id="reliefTableHeaderTitle">Senarai Jadual Guru Ganti</span>
@@ -756,7 +733,6 @@
         </div>
       </div>
     </section>
-
     <!-- ===================================================================
          3. MODUL PENJANA JADUAL AUTOMATIK
          =================================================================== -->
@@ -771,7 +747,6 @@
             <i class="fa-solid fa-wand-magic-sparkles"></i> Jana Jadual Sekarang
           </button>
         </div>
-
         <div id="generatorResultBox" class="hidden space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
@@ -796,7 +771,6 @@
         </div>
       </div>
     </section>
-
     <!-- ===================================================================
          4. MODUL PAPARAN JADUAL WAKTU
          =================================================================== -->
@@ -825,7 +799,6 @@
         <div id="timetableGridContainer" class="overflow-x-auto print-area"></div>
       </div>
     </section>
-
     <!-- ===================================================================
          5. MODUL LAPORAN
          =================================================================== -->
@@ -843,7 +816,6 @@
         </div>
       </div>
     </section>
-
     <!-- ===================================================================
          6. PANEL KAWALAN EKSKLUSIF SUPER ADMIN
          =================================================================== -->
@@ -866,12 +838,10 @@
             </button>
           </div>
         </div>
-
         <div class="flex items-center gap-2 text-amber-400">
           <i class="fa-solid fa-crown text-lg"></i>
           <h3 class="font-bold text-base">Dashboard & Tetapan Super Admin</h3>
         </div>
-
         <form onsubmit="saveSuperAdminBranding(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-5 border-b border-slate-700">
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1">Nama Aplikasi</label>
@@ -891,7 +861,6 @@
             </button>
           </div>
         </form>
-
         <div class="pb-5 border-b border-slate-700 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -925,7 +894,6 @@
             </table>
           </div>
         </div>
-
         <form onsubmit="updateSuperAdminCredentials(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-5 border-b border-slate-700">
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1">ID Super Admin Baharu *</label>
@@ -941,7 +909,6 @@
             </button>
           </div>
         </form>
-
         <div>
           <h4 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-users-gear mr-1 text-blue-400"></i> Pengurusan Akaun Log Masuk Pengguna & Tempoh Sah Aktif</h4>
           <form onsubmit="saveUserAccount(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 mb-4 bg-slate-800/70 p-3.5 rounded-xl border border-slate-700">
@@ -998,7 +965,6 @@
       </div>
     </section>
   </div>
-
   <!-- MODAL SLOT MANUAL -->
   <div id="manualSlotModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
@@ -1028,7 +994,6 @@
       </form>
     </div>
   </div>
-
   <!-- FOOTER RASMI -->
   <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-auto no-print">
     <div class="max-w-7xl mx-auto flex items-center justify-center text-xs text-slate-500">
@@ -1037,7 +1002,6 @@
       </button>
     </div>
   </footer>
-
   <!-- =====================================================================
        LOGIK APLIKASI CLIENT-SIDE (AUTO-SYNC & SILENT BACKUP)
        ===================================================================== -->
@@ -1045,7 +1009,6 @@
     const DEFAULT_SA_ID = '991211095100';
     const DEFAULT_SA_PASS = 'Zariff99!';
     const LOCAL_DB_KEY = 'MyJadual_v1_DB';
-
     const ADVANCED_RULES_CATALOG = [
       { id: 1, title: 'Tidak boleh berlangsung pada hari yang sama (#1)', hasParam: false },
       { id: 2, title: 'Murid dalam seminar ini mesti berada dalam kumpulan yang sama (#2)', hasParam: false },
@@ -1104,7 +1067,6 @@
       { id: 55, title: 'Maksimum 3 waktu berturut-turut atau 2 sesi berganda (#55)', hasParam: true, defaultVal: 3 },
       { id: 56, title: 'Maksimum bilangan pelajaran berbeza berturut-turut (#56)', hasParam: true, defaultVal: 3 }
     ];
-
     let DB = {
       SettingsMap: {
         appName: 'MyJadual',
@@ -1132,18 +1094,15 @@
       Timetable: [],
       ReliefSchedules: []
     };
-
     let CURRENT_USER = null;
     let LOGIN_MODE = 'user';
     let CURRENT_USER_SETTING_TAB = 'sekolah';
     let GENERATED_PREVIEW = null;
     let IS_BACKEND_CONNECTED = false;
     let IS_SYNCING = false;
-
     function saveLocalDB() {
       try { localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(DB)); } catch (e) {}
     }
-
     function loadLocalDB() {
       try {
         const raw = localStorage.getItem(LOCAL_DB_KEY);
@@ -1156,7 +1115,6 @@
         }
       } catch (e) {}
     }
-
     function showToast(msg, type = 'info') {
       const toast = document.getElementById('toastNotification');
       const icon = document.getElementById('toastIcon');
@@ -1168,7 +1126,6 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
     }
-
     // ===================================================================
     // FORMAT TARIKH MALAYSIA & WHATSAPP SUPER ADMIN
     // ===================================================================
@@ -1183,14 +1140,12 @@
       if (isNaN(y) || isNaN(m) || isNaN(d) || !months[m]) return dateStr;
       return `${d} ${months[m]} ${y}`;
     }
-
     function formatValidDateRange(fromStr, toStr) {
       if (!fromStr && !toStr) return 'Tiada Had Tarikh Ditetapkan';
       if (fromStr && toStr) return `${formatMalayDate(fromStr)} – ${formatMalayDate(toStr)}`;
       if (toStr) return `Sehingga ${formatMalayDate(toStr)}`;
       return `Bermula ${formatMalayDate(fromStr)}`;
     }
-
     function getPrimaryWhatsappLink(userName = '', loginId = '') {
       const list = DB.SuperAdminWhatsapps || [];
       const primary = list.find(w => String(w.isPrimary) === 'true' || w.isPrimary === true) || list[0];
@@ -1200,29 +1155,24 @@
       const msg = encodeURIComponent(`Salam Super Admin ${DB.SettingsMap.appName || 'MyJadual'}, saya ingin memperbaharui (renew) tempoh aktif akaun saya.\nNama: ${userName || '-'}\nID Log Masuk: ${loginId || '-'}`);
       return `https://wa.me/${phone}?text=${msg}`;
     }
-
     function updateUserValidityUI() {
       const headerBadge = document.getElementById('userValidityBadge');
       const headerDateText = document.getElementById('userValidDateText');
       const headerWaBtn = document.getElementById('btnHeaderWhatsappRenew');
       const settingsRangeText = document.getElementById('settingsValidDateRange');
       const settingsWaBtn = document.getElementById('btnSettingsWhatsappRenew');
-
       if (!CURRENT_USER || CURRENT_USER.role === 'SuperAdmin') {
         headerBadge.classList.add('hidden');
         headerBadge.classList.remove('flex');
         return;
       }
-
       const rangeText = formatValidDateRange(CURRENT_USER.validFrom, CURRENT_USER.validTo);
       const shortText = CURRENT_USER.validTo ? formatMalayDate(CURRENT_USER.validTo) : 'Tiada Had';
       const waLink = getPrimaryWhatsappLink(CURRENT_USER.name, CURRENT_USER.loginId);
-
       headerBadge.classList.remove('hidden');
       headerBadge.classList.add('flex');
       headerDateText.textContent = shortText;
       settingsRangeText.textContent = rangeText;
-
       if (waLink !== '#') {
         headerWaBtn.href = waLink;
         settingsWaBtn.href = waLink;
@@ -1236,7 +1186,6 @@
         settingsWaBtn.onclick = warnFn;
       }
     }
-
     function updateMalaysiaDateTime() {
       const now = new Date();
       document.getElementById('malaysiaDate').textContent = new Intl.DateTimeFormat('ms-MY', {
@@ -1248,7 +1197,6 @@
     }
     setInterval(updateMalaysiaDateTime, 1000);
     updateMalaysiaDateTime();
-
     function formatGoogleDriveMediaUrl(url, type = 'image') {
       if (!url) return '';
       const clean = url.trim();
@@ -1260,19 +1208,16 @@
       }
       return clean;
     }
-
     function setSyncVisualState(syncing) {
       IS_SYNCING = syncing;
       const headerIcon = document.getElementById('syncHeaderIcon');
       const syncDot = document.getElementById('autoSyncDot');
       const syncLabel = document.getElementById('autoSyncLabel');
       const syncBadge = document.getElementById('autoSyncBadge');
-
       if (headerIcon) {
         if (syncing) headerIcon.classList.add('fa-spin');
         else headerIcon.classList.remove('fa-spin');
       }
-
       if (syncBadge && syncDot && syncLabel) {
         if (syncing) {
           syncBadge.className = 'hidden sm:inline-flex items-center gap-1 text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700';
@@ -1283,12 +1228,10 @@
           syncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
           syncLabel.textContent = 'Auto-Backup Aktif';
         } else {
-          // Hilangkan lencana "Simpanan Lokal" pada paparan utama apabila tidak bersambung dengan awan
           syncBadge.className = 'hidden';
         }
       }
     }
-
     function updateBackendStatusIndicators(connected, message = '') {
       IS_BACKEND_CONNECTED = connected;
       setSyncVisualState(IS_SYNCING);
@@ -1308,7 +1251,6 @@
         if (saDesc) saDesc.textContent = message || 'Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL dalam index.html.';
       }
     }
-
     function isApiConfigured() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return true;
       return Boolean(
@@ -1318,7 +1260,6 @@
         API_URL.trim().startsWith('http')
       );
     }
-
     async function testBackendConnection() {
       if (!isApiConfigured()) {
         updateBackendStatusIndicators(false, 'Sila tetapkan URL Web App Google Apps Script pada pemalar API_URL dalam index.html.');
@@ -1341,7 +1282,6 @@
         showToast('Gagal menyambung ke Backend: ' + err.message, 'error');
       }
     }
-
     function executeLocalBackend(payload) {
       loadLocalDB();
       const { action } = payload;
@@ -1423,7 +1363,6 @@
       }
       return { status: 'error', message: 'Tindakan tidak sah.' };
     }
-
     // ===================================================================
     // ENJIN PENYEGERAKAN & BACKUP AUTOMATIK TANPA SKRIN PEMUAT (SILENT SYNC)
     // ===================================================================
@@ -1433,7 +1372,6 @@
         updateBackendStatusIndicators(false);
         return localRes;
       }
-
       setSyncVisualState(true);
       try {
         let remoteRes;
@@ -1455,7 +1393,6 @@
             throw new Error('Maklum balas pelayan bukan JSON sah. Pastikan Deployment disetkan kepada "Anyone".');
           }
         }
-
         if (remoteRes && remoteRes.status === 'success') {
           updateBackendStatusIndicators(true);
           if (remoteRes.data) {
@@ -1475,7 +1412,6 @@
         setSyncVisualState(false);
       }
     }
-
     async function triggerSilentFullBackup() {
       saveLocalDB();
       if (!isApiConfigured()) return;
@@ -1483,13 +1419,11 @@
         await callBackend({ action: 'fullBackupSync', data: DB });
       } catch (e) {}
     }
-
     setInterval(() => {
       if (CURRENT_USER && isApiConfigured() && !IS_SYNCING) {
         triggerSilentFullBackup();
       }
     }, 45000);
-
     window.addEventListener('DOMContentLoaded', async () => {
       loadLocalDB();
       applyBranding();
@@ -1497,7 +1431,6 @@
       const todayISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
       const relDateEl = document.getElementById('reliefDateInput');
       if (relDateEl) relDateEl.value = todayISO;
-
       try {
         const res = await callBackend({ action: 'fetchAll' });
         if (res && res.status === 'success') {
@@ -1507,7 +1440,6 @@
         }
       } catch (e) {}
     });
-
     function applyBranding() {
       const name = DB.SettingsMap.appName || 'MyJadual';
       const logoUrl = formatGoogleDriveMediaUrl(DB.SettingsMap.appLogoUrl, 'image');
@@ -1515,7 +1447,6 @@
       document.getElementById('headerAppName').textContent = name;
       document.getElementById('loginAppTitle').textContent = name;
       document.title = name + ' v1.0 - Sistem Pengurusan Jadual Waktu Sekolah';
-
       const headerBox = document.getElementById('headerLogoBox');
       const loginBox = document.getElementById('loginLogoBox');
       if (logoUrl) {
@@ -1526,13 +1457,11 @@
       } else {
         resetDefaultLogoBoxes();
       }
-
       const audioCont = document.getElementById('headerAudioContainer');
       const audioEl = document.getElementById('bgAudioPlayer');
       if (audioUrl) { audioEl.src = audioUrl; audioCont.classList.remove('hidden'); }
       else { audioCont.classList.add('hidden'); }
     }
-
     function resetDefaultLogoBoxes() {
       const headerBox = document.getElementById('headerLogoBox');
       const loginBox = document.getElementById('loginLogoBox');
@@ -1541,13 +1470,11 @@
       loginBox.className = 'w-16 h-16 mx-auto bg-white/10 rounded-2xl flex items-center justify-center mb-3 overflow-hidden border border-white/20';
       loginBox.innerHTML = '<i class="fa-solid fa-school text-3xl text-white"></i>';
     }
-
     function triggerHiddenSuperAdminLogin() {
       if (CURRENT_USER) return;
       switchLoginMode('superadmin');
       document.getElementById('inputLoginId').focus();
     }
-
     function switchLoginMode(mode) {
       LOGIN_MODE = mode;
       document.getElementById('inputLoginId').value = '';
@@ -1567,7 +1494,6 @@
         idLabel.textContent = 'ID Pengguna';
       }
     }
-
     async function submitLogin(e) {
       e.preventDefault();
       const loginId = document.getElementById('inputLoginId').value.trim();
@@ -1578,7 +1504,6 @@
       errBox.classList.add('hidden');
       waBtn.classList.add('hidden');
       submitBtn.disabled = true;
-
       try {
         const res = await callBackend({ action: 'login', loginId, password, loginType: LOGIN_MODE });
         if (res && res.status === 'success') {
@@ -1616,7 +1541,6 @@
         submitBtn.disabled = false;
       }
     }
-
     function logoutUser() {
       CURRENT_USER = null;
       switchLoginMode('user');
@@ -1624,7 +1548,6 @@
       document.getElementById('userHeaderControls').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
     }
-
     async function syncNow(notifyUser = false) {
       try {
         const res = await callBackend({ action: 'fetchAll' });
@@ -1648,7 +1571,6 @@
         refreshAllViews();
       }
     }
-
     function switchTab(tabName) {
       if (CURRENT_USER && CURRENT_USER.role === 'SuperAdmin') tabName = 'superadmin';
       document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
@@ -1661,7 +1583,6 @@
       if (activeBtn) { activeBtn.classList.add('tab-active'); activeBtn.classList.remove('text-slate-600'); }
       refreshAllViews();
     }
-
     function switchUserSettingTab(sub) {
       CURRENT_USER_SETTING_TAB = sub;
       document.querySelectorAll('.us-tab-panel').forEach(p => p.classList.add('hidden'));
@@ -1675,7 +1596,6 @@
       if (csvBox) csvBox.classList.toggle('hidden', sub === 'guruganti');
       refreshAllViews();
     }
-
     function refreshAllViews() {
       renderDashboard();
       renderSchoolAndDays();
@@ -1690,7 +1610,6 @@
       renderSuperAdmin();
       updateUserValidityUI();
     }
-
     // ===================================================================
     // TEMPLATE CSV & IMPORT CSV UNTUK TETAPAN PENGGUNA
     // ===================================================================
@@ -1751,7 +1670,6 @@
         ]
       }
     };
-
     function downloadSettingCsvTemplate() {
       const tpl = CSV_TEMPLATES[CURRENT_USER_SETTING_TAB];
       if (!tpl) return;
@@ -1764,7 +1682,6 @@
       link.click();
       showToast(`Template ${tpl.filename} dimuat turun.`, 'success');
     }
-
     function downloadAssignmentCsvTemplate() {
       const headers = ['singkatan_subjek', 'singkatan_kelas', 'singkatan_guru_1', 'singkatan_guru_2', 'singkatan_guru_3', 'masa_seminggu', 'jenis_slot_default', 'pecahan_slot_berkembar'];
       const sample = [
@@ -1780,7 +1697,6 @@
       link.click();
       showToast('Template CSV Agihan Subjek berjaya dimuat turun.', 'success');
     }
-
     async function handleAssignmentCsvImport(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1793,7 +1709,6 @@
       const dataRows = rows.slice(1);
       let importedCount = 0;
       let skippedCount = 0;
-
       try {
         for (const r of dataRows) {
           const subKey = (r[0] || '').trim().toLowerCase();
@@ -1815,7 +1730,6 @@
           const weeklyCount = Number(r[5]) || 4;
           const slotBlock = Number(r[6]) || 1;
           const customSplit = (r[7] || '').replace(/;/g, ',').trim();
-
           const newRec = {
             id: 'LES-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
             subjectId: sub.id,
@@ -1838,7 +1752,6 @@
         e.target.value = '';
       }
     }
-
     function parseCsvLines(text) {
       return text.split(/\r?\n/).filter(l => l.trim()).map(line => {
         const res = [];
@@ -1853,7 +1766,6 @@
         return res;
       });
     }
-
     async function handleSettingCsvImport(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1862,7 +1774,6 @@
       if (rows.length < 2) return showToast('Fail CSV kosong atau tiada data.', 'error');
       const dataRows = rows.slice(1);
       const tab = CURRENT_USER_SETTING_TAB;
-
       try {
         if (tab === 'sekolah') {
           for (const r of dataRows) {
@@ -1940,7 +1851,6 @@
         e.target.value = '';
       }
     }
-
     // ===================================================================
     // SUB-TAB 1: SEKOLAH & HARI
     // ===================================================================
@@ -1967,7 +1877,6 @@
       document.getElementById('schYear').value = s.year;
       document.getElementById('schNumDays').value = s.numDays;
     }
-
     async function saveDayRecord(e) {
       e.preventDefault();
       const record = {
@@ -1990,7 +1899,6 @@
       document.getElementById('dayNameInput').value = d.name;
       document.getElementById('dayNameInput').focus();
     }
-
     function renderSchoolAndDays() {
       const schBody = document.getElementById('schoolTableBody');
       schBody.innerHTML = (DB.Schools || []).map(s => `
@@ -2004,7 +1912,6 @@
           </td>
         </tr>
       `).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">Tiada maklumat sekolah.</td></tr>';
-
       const daysSorted = [...(DB.Days || [])].sort((a, b) => Number(a.orderIndex) - Number(b.orderIndex));
       document.getElementById('daysTableBody').innerHTML = daysSorted.map(d => `
         <tr>
@@ -2017,7 +1924,6 @@
         </tr>
       `).join('') || '<tr><td colspan="3" class="p-3 text-center text-slate-400">Tiada hari didaftarkan.</td></tr>';
     }
-
     // ===================================================================
     // SUB-TAB 2: MAKLUMAT GURU
     // ===================================================================
@@ -2061,7 +1967,6 @@
           const cls = DB.Classes.find(x => x.id === a.classId);
           return `<span class="inline-block px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] font-semibold mr-1 mb-1">${sub ? sub.shortName : '-'} (${cls ? cls.shortName : '-'})</span>`;
         }).join('') || '<span class="text-slate-400 italic">Belum diagih subjek</span>';
-
         return `
           <tr>
             <td class="p-2.5"><span class="inline-block w-5 h-5 rounded-full border" style="background:${t.colorHex || '#059669'}"></span></td>
@@ -2078,7 +1983,6 @@
         `;
       }).join('') || '<tr><td colspan="7" class="p-3 text-center text-slate-400">Tiada rekod guru.</td></tr>';
     }
-
     // ===================================================================
     // SUB-TAB 3: MAKLUMAT KELAS
     // ===================================================================
@@ -2114,7 +2018,6 @@
         </tr>
       `).join('') || '<tr><td colspan="3" class="p-3 text-center text-slate-400">Tiada rekod kelas.</td></tr>';
     }
-
     // ===================================================================
     // SUB-TAB 4: SUBJEK & PENDAFTARAN AGIHAN
     // ===================================================================
@@ -2137,14 +2040,12 @@
       }
       return blocks;
     }
-
     function updateSlotSplitPreview() {
       const weekly = Number(document.getElementById('lesWeeklyCount').value) || 0;
       const block = Number(document.getElementById('lesSlotBlock').value) || 1;
       const custom = document.getElementById('lesCustomSplit').value.trim();
       const previewEl = document.getElementById('slotSplitPreviewText');
       if (!previewEl) return;
-
       const blocks = computeLessonSlotBlocks(weekly, block, custom);
       const sum = blocks.reduce((acc, v) => acc + v, 0);
       if (custom && sum !== weekly) {
@@ -2155,7 +2056,6 @@
         previewEl.textContent = `Pecahan Slot: [${blocks.join(', ')}] (${blocks.length} sesi)`;
       }
     }
-
     async function saveSubjectMaster(e) {
       e.preventDefault();
       const record = {
@@ -2179,7 +2079,6 @@
       document.getElementById('subShortInput').value = s.shortName;
       document.getElementById('subColorInput').value = s.colorHex || '#2563eb';
     }
-
     async function saveLessonAssignment(e) {
       e.preventDefault();
       const t1 = document.getElementById('lesTch1Id').value;
@@ -2189,7 +2088,6 @@
       const weeklyCount = Number(document.getElementById('lesWeeklyCount').value);
       const slotBlock = Number(document.getElementById('lesSlotBlock').value);
       const customSplit = document.getElementById('lesCustomSplit').value.trim();
-
       if (customSplit) {
         const blocks = computeLessonSlotBlocks(weeklyCount, slotBlock, customSplit);
         const sum = blocks.reduce((a, b) => a + b, 0);
@@ -2197,7 +2095,6 @@
           return showToast(`Jumlah pecahan slot (${sum}) mesti bersamaan dengan Bilangan Masa Mengajar Seminggu (${weeklyCount}).`, 'error');
         }
       }
-
       const record = {
         id: document.getElementById('lesEditId').value || undefined,
         subjectId: document.getElementById('lesSubId').value,
@@ -2233,7 +2130,6 @@
       document.getElementById('lesCustomSplit').value = a.customSplit || '';
       updateSlotSplitPreview();
     }
-
     function renderSubjectsAndAssignments() {
       document.getElementById('subjectsMasterTableBody').innerHTML = (DB.Subjects || []).map(s => `
         <tr>
@@ -2246,14 +2142,12 @@
           </td>
         </tr>
       `).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">Tiada subjek didaftarkan.</td></tr>';
-
       const curSub = document.getElementById('lesSubId').value;
       const curCls = document.getElementById('lesClsId').value;
       document.getElementById('lesSubId').innerHTML = (DB.Subjects || []).map(s => `<option value="${s.id}">${s.name} (${s.shortName})</option>`).join('');
       document.getElementById('lesClsId').innerHTML = (DB.Classes || []).map(c => `<option value="${c.id}">${c.name} (${c.shortName})</option>`).join('');
       if (curSub) document.getElementById('lesSubId').value = curSub;
       if (curCls) document.getElementById('lesClsId').value = curCls;
-
       const tchOpts = (DB.Teachers || []).map(t => `<option value="${t.id}">${t.name} (${t.shortName})</option>`).join('');
       const curT1 = document.getElementById('lesTch1Id').value;
       const curT2 = document.getElementById('lesTch2Id').value;
@@ -2265,7 +2159,6 @@
       if (curT2) document.getElementById('lesTch2Id').value = curT2;
       if (curT3) document.getElementById('lesTch3Id').value = curT3;
       updateSlotSplitPreview();
-
       document.getElementById('lessonsAssignmentTableBody').innerHTML = (DB.LessonAssignments || []).map(a => {
         const sub = DB.Subjects.find(x => x.id === a.subjectId);
         const cls = DB.Classes.find(x => x.id === a.classId);
@@ -2274,12 +2167,10 @@
           const t = DB.Teachers.find(x => x.id === tid);
           return t ? `${t.name} (${t.shortName})` : tid;
         }).join(' + ') : '<span class="text-slate-400 italic">Tiada Guru Spesifik</span>';
-
         const blocks = computeLessonSlotBlocks(a.weeklyCount, a.slotBlock, a.customSplit);
         const slotLabel = a.customSplit
           ? `Pecahan Khusus: ${blocks.join(' + ')}`
           : (Number(a.slotBlock) === 1 ? `Single (${blocks.join('+')})` : `Slot ${a.slotBlock} (${blocks.join('+')})`);
-
         return `
           <tr>
             <td class="p-2 font-bold"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background:${sub ? sub.colorHex : '#3b82f6'}"></span>${sub ? sub.name : a.subjectId}</td>
@@ -2295,7 +2186,6 @@
         `;
       }).join('') || '<tr><td colspan="6" class="p-3 text-center text-slate-400">Tiada pendaftaran agihan subjek lagi.</td></tr>';
     }
-
     // ===================================================================
     // SUB-TAB 5: WAKTU PERSEKOLAHAN MENGIKUT TAHAP
     // ===================================================================
@@ -2304,7 +2194,6 @@
       const allChecked = Array.from(boxes).every(cb => cb.checked);
       boxes.forEach(cb => cb.checked = !allChecked);
     }
-
     async function saveScheduleTier(e) {
       e.preventDefault();
       const checkedClasses = Array.from(document.querySelectorAll('.tier-cls-chk:checked')).map(cb => cb.value);
@@ -2330,7 +2219,6 @@
       const cArr = Array.isArray(t.classIds) ? t.classIds : String(t.classIds || '').split(',');
       document.querySelectorAll('.tier-cls-chk').forEach(cb => cb.checked = cArr.includes(cb.value));
     }
-
     async function saveTimeSlotRecord(e) {
       e.preventDefault();
       const editId = document.getElementById('slotEditId').value;
@@ -2340,7 +2228,6 @@
       const startTime = document.getElementById('slotStartInput').value;
       const endTime = document.getElementById('slotEndInput').value;
       const isBreak = document.getElementById('slotIsBreakInput').checked;
-
       if (selectedDay === 'ALL_DAYS' && !editId) {
         if (!DB.Days || DB.Days.length === 0) {
           return showToast('Sila daftarkan senarai hari bersekolah dahulu di tab 1. Sekolah.', 'error');
@@ -2372,7 +2259,6 @@
         showToast(`Slot ${slotNum} berjaya ditetapkan untuk semua hari (${DB.Days.length} hari)!`, 'success');
         return;
       }
-
       const targetDayId = selectedDay === 'ALL_DAYS' ? (DB.Days[0]?.id || '') : selectedDay;
       const record = {
         id: editId || undefined,
@@ -2400,38 +2286,32 @@
       document.getElementById('slotEndInput').value = s.endTime;
       document.getElementById('slotIsBreakInput').checked = String(s.isBreak) === 'true' || s.isBreak === true;
     }
-
     function renderScheduleTiersAndSlots() {
       document.getElementById('tierClassesCheckboxes').innerHTML = (DB.Classes || []).map(c => `
         <label class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-purple-100 border border-slate-300 px-2.5 py-1 rounded-lg cursor-pointer select-none font-semibold text-slate-800">
           <input type="checkbox" value="${c.id}" class="tier-cls-chk w-3.5 h-3.5 text-purple-700 rounded"> ${c.name} (${c.shortName})
         </label>
       `).join('') || '<span class="text-slate-400">Daftar kelas dahulu di tab 3. Kelas.</span>';
-
       const curTier = document.getElementById('slotTierSelect').value;
       document.getElementById('slotTierSelect').innerHTML = (DB.ScheduleTiers || []).map(t => `<option value="${t.id}">${t.name}</option>`).join('');
       if (curTier) document.getElementById('slotTierSelect').value = curTier;
-
       const curDay = document.getElementById('slotDaySelect').value;
       const daysSorted = [...(DB.Days || [])].sort((a, b) => Number(a.orderIndex) - Number(b.orderIndex));
       document.getElementById('slotDaySelect').innerHTML =
         `<option value="ALL_DAYS" class="font-bold text-purple-800">-- Semua Hari (${daysSorted.length} Hari) --</option>` +
         daysSorted.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
       if (curDay) document.getElementById('slotDaySelect').value = curDay;
-
       const container = document.getElementById('schoolHoursTablesContainer');
       if (!DB.ScheduleTiers || DB.ScheduleTiers.length === 0) {
         container.innerHTML = '<div class="p-4 text-center text-xs text-slate-400 border rounded-xl">Belum ada jadual waktu tahap dicipta.</div>';
         return;
       }
-
       container.innerHTML = DB.ScheduleTiers.map(tier => {
         const cArr = Array.isArray(tier.classIds) ? tier.classIds : String(tier.classIds || '').split(',').filter(Boolean);
         const classNames = cArr.map(cid => {
           const c = DB.Classes.find(x => x.id === cid);
           return c ? `${c.name} (${c.shortName})` : cid;
         }).join(', ') || 'Tiada kelas dipilih';
-
         const slots = (DB.TimeSlots || [])
           .filter(s => s.tierId === tier.id)
           .sort((a, b) => {
@@ -2439,7 +2319,6 @@
             const dB = DB.Days.find(d => d.id === b.dayId)?.orderIndex || 0;
             return dA - dB || Number(a.slotNum) - Number(b.slotNum);
           });
-
         const rowsHtml = slots.map(s => {
           const dayObj = DB.Days.find(d => d.id === s.dayId);
           const isBrk = String(s.isBreak) === 'true' || s.isBreak === true;
@@ -2455,7 +2334,6 @@
             </tr>
           `;
         }).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">Tiada slot masa ditambah bagi tahap ini.</td></tr>';
-
         return `
           <div class="p-4 rounded-xl border border-slate-300 bg-white space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b">
@@ -2485,7 +2363,6 @@
         `;
       }).join('');
     }
-
     // ===================================================================
     // SUB-TAB 6: PERATURAN
     // ===================================================================
@@ -2498,7 +2375,6 @@
         return {};
       }
     }
-
     function renderAdvancedRulesList() {
       const container = document.getElementById('advancedRules56Container');
       if (!container) return;
@@ -2507,7 +2383,6 @@
       const filtered = ADVANCED_RULES_CATALOG.filter(r =>
         !query || r.title.toLowerCase().includes(query) || (`#${r.id}`).includes(query)
       );
-
       container.innerHTML = filtered.map(r => {
         const state = savedMap[r.id] || { active: false, val: r.defaultVal ?? '' };
         return `
@@ -2524,7 +2399,6 @@
         `;
       }).join('') || '<div class="col-span-2 p-4 text-center text-xs text-slate-400">Tiada peraturan sepadan dengan carian.</div>';
     }
-
     async function saveAdvancedRules56() {
       const currentMap = getSavedAdvancedRulesMap();
       document.querySelectorAll('.adv-rule-chk').forEach(chk => {
@@ -2535,7 +2409,6 @@
           val: valInput ? valInput.value : ''
         };
       });
-
       const patch = {
         advancedRules56: JSON.stringify(currentMap)
       };
@@ -2551,7 +2424,6 @@
         patch.ruleMaxConsecActive = currentMap[6].active ? 'true' : 'false';
         if (currentMap[6].val) patch.ruleMaxConsecVal = String(currentMap[6].val);
       }
-
       const res = await callBackend({ action: 'updateSettings', settings: patch });
       if (res.status === 'success') {
         DB = res.data;
@@ -2559,7 +2431,6 @@
         showToast('Peraturan kekangan (#1 – #56) berjaya disimpan & diselaraskan.', 'success');
       }
     }
-
     async function saveGeneralRules() {
       const currentMap = getSavedAdvancedRulesMap();
       const maxDailyAct = document.getElementById('ruleMaxDailyActive').checked;
@@ -2568,11 +2439,9 @@
       const minDailyVal = document.getElementById('ruleMinDailyVal').value;
       const maxConsecAct = document.getElementById('ruleMaxConsecActive').checked;
       const maxConsecVal = document.getElementById('ruleMaxConsecVal').value;
-
       currentMap[10] = { active: maxDailyAct, val: maxDailyVal };
       currentMap[29] = { active: minDailyAct, val: minDailyVal };
       currentMap[6] = { active: maxConsecAct, val: maxConsecVal };
-
       const settings = {
         ruleMaxDailyActive: maxDailyAct ? 'true' : 'false',
         ruleMaxDailyVal: maxDailyVal,
@@ -2589,7 +2458,6 @@
         showToast('Peraturan umum disimpan & diselaraskan.', 'success');
       }
     }
-
     async function saveCustomRule(e) {
       e.preventDefault();
       const record = {
@@ -2608,7 +2476,6 @@
         showToast('Peraturan khusus disimpan.', 'success');
       }
     }
-
     function renderRules() {
       document.getElementById('ruleMaxDailyActive').checked = String(DB.SettingsMap.ruleMaxDailyActive) === 'true';
       document.getElementById('ruleMaxDailyVal').value = DB.SettingsMap.ruleMaxDailyVal || 6;
@@ -2616,9 +2483,7 @@
       document.getElementById('ruleMinDailyVal').value = DB.SettingsMap.ruleMinDailyVal || 2;
       document.getElementById('ruleMaxConsecActive').checked = String(DB.SettingsMap.ruleMaxConsecActive) === 'true';
       document.getElementById('ruleMaxConsecVal').value = DB.SettingsMap.ruleMaxConsecVal || 3;
-
       renderAdvancedRulesList();
-
       const assignOpts = (DB.LessonAssignments || []).map(a => {
         const sub = DB.Subjects.find(s => s.id === a.subjectId)?.shortName || '';
         const cls = DB.Classes.find(c => c.id === a.classId)?.shortName || '';
@@ -2627,10 +2492,8 @@
       const tchOpts = (DB.Teachers || []).map(t => `<option value="TCH:${t.id}">Guru: ${t.name}</option>`).join('');
       const clsOpts = (DB.Classes || []).map(c => `<option value="CLS:${c.id}">Kelas: ${c.name}</option>`).join('');
       document.getElementById('cruleTargetId').innerHTML = assignOpts + tchOpts + clsOpts;
-
       const daysSorted = [...(DB.Days || [])].sort((a, b) => Number(a.orderIndex) - Number(b.orderIndex));
       document.getElementById('cruleDayId').innerHTML = daysSorted.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
-
       document.getElementById('customRulesTableBody').innerHTML = (DB.CustomRules || []).map(r => {
         const isAct = String(r.isActive) === 'true' || r.isActive === true;
         const dayName = DB.Days.find(d => d.id === r.dayId)?.name || r.dayId;
@@ -2647,7 +2510,6 @@
         `;
       }).join('') || '<tr><td colspan="5" class="p-3 text-center text-slate-400">Tiada peraturan khusus ditetapkan.</td></tr>';
     }
-
     // ===================================================================
     // SUB-TAB 7: GURU GANTI (JANA LAPORAN PNG 9:16 & JANA LAPORAN WORD)
     // ===================================================================
@@ -2661,7 +2523,6 @@
       const targetName = malayNames[jsDay].toLowerCase();
       return DB.Days.find(d => d.name.trim().toLowerCase().includes(targetName)) || null;
     }
-
     function onReliefDateChange() {
       const dateVal = document.getElementById('reliefDateInput').value;
       const dayObj = detectDayObjectFromDate(dateVal);
@@ -2673,7 +2534,6 @@
       }
       renderReliefModule();
     }
-
     function renderReliefModule() {
       const selAbsent = document.getElementById('reliefAbsentTeacherId');
       if (selAbsent) {
@@ -2681,41 +2541,34 @@
         selAbsent.innerHTML = (DB.Teachers || []).map(t => `<option value="${t.id}">${t.name} (${t.shortName})</option>`).join('');
         if (cur && (DB.Teachers || []).some(t => t.id === cur)) selAbsent.value = cur;
       }
-
       const dateVal = document.getElementById('reliefDateInput')?.value || '';
       const dayObj = detectDayObjectFromDate(dateVal);
       const labelEl = document.getElementById('reliefDetectedDayLabel');
       if (labelEl) {
         labelEl.textContent = dayObj ? `Hari Bersekolah: ${dayObj.name}` : 'Hari Bersekolah: Sila pilih hari persekolahan sah';
       }
-
       const headerTitle = document.getElementById('reliefTableHeaderTitle');
       if (headerTitle) {
         headerTitle.textContent = dateVal
           ? `Senarai Jadual Guru Ganti — Tarikh: ${formatMalayDate(dateVal)} ${dayObj ? '(' + dayObj.name + ')' : ''}`
           : 'Senarai Jadual Guru Ganti';
       }
-
       const records = (DB.ReliefSchedules || []).filter(r => !dateVal || r.date === dateVal);
       const tbody = document.getElementById('reliefScheduleTableBody');
       if (!tbody) return;
-
       if (records.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400">Tiada rekod guru ganti dijana untuk tarikh ini.</td></tr>';
         return;
       }
-
       tbody.innerHTML = records.map((rec, idx) => {
         const absentTch = DB.Teachers.find(t => t.id === rec.absentTeacherId);
         const subObj = DB.Subjects.find(s => s.id === rec.subjectId);
         const clsObj = DB.Classes.find(c => c.id === rec.classId);
-
         const teacherOptions = `<option value="">-- Tiada Guru Ganti Lapang --</option>` +
           (DB.Teachers || [])
             .filter(t => t.id !== rec.absentTeacherId)
             .map(t => `<option value="${t.id}" ${t.id === rec.reliefTeacherId ? 'selected' : ''}>${t.name} (${t.shortName})</option>`)
             .join('');
-
         return `
           <tr>
             <td class="p-2.5 font-bold">${idx + 1}</td>
@@ -2737,7 +2590,6 @@
         `;
       }).join('');
     }
-
     async function updateReliefTeacherManual(reliefId, newTeacherId) {
       const rec = (DB.ReliefSchedules || []).find(r => String(r.id) === String(reliefId));
       if (!rec) return;
@@ -2753,22 +2605,18 @@
         showToast('Nama Guru Ganti dikemas kini.', 'success');
       }
     }
-
     async function generateAndSaveReliefSchedule(e) {
       e.preventDefault();
       const dateVal = document.getElementById('reliefDateInput').value;
       const absentTeacherId = document.getElementById('reliefAbsentTeacherId').value;
       const reason = document.getElementById('reliefReasonInput').value.trim();
-
       if (!dateVal || !absentTeacherId) {
         return showToast('Sila pilih tarikh dan nama guru yang tidak hadir.', 'error');
       }
-
       const dayObj = detectDayObjectFromDate(dateVal);
       if (!dayObj) {
         return showToast('Tarikh yang dipilih bukan hari persekolahan dalam tetapan sekolah.', 'error');
       }
-
       const absentSlots = (DB.Timetable || [])
         .filter(t => {
           if (t.dayId !== dayObj.id) return false;
@@ -2776,26 +2624,21 @@
           return tArr.includes(absentTeacherId);
         })
         .sort((a, b) => Number(a.slotNum) - Number(b.slotNum));
-
       if (absentSlots.length === 0) {
         return showToast('Guru yang dipilih tidak mempunyai jadual mengajar pada hari tersebut.', 'info');
       }
-
       const absentTeacher = DB.Teachers.find(t => t.id === absentTeacherId);
       const existingSameDateReliefs = (DB.ReliefSchedules || []).filter(r => r.date === dateVal);
       let createdCount = 0;
-
       for (const slot of absentSlots) {
         const subObj = DB.Subjects.find(s => s.id === slot.subjectId);
         const clsObj = DB.Classes.find(c => c.id === slot.classId);
         const timeInfo = getClassSlotTime(slot.classId, dayObj.id, slot.slotNum);
         const timeRangeStr = timeInfo ? `${timeInfo.startStr} – ${timeInfo.endStr}` : `Slot ${slot.slotNum}`;
-
         const allAbsentIdsOnDate = new Set([
           absentTeacherId,
           ...existingSameDateReliefs.map(r => r.absentTeacherId)
         ]);
-
         const freeTeachers = (DB.Teachers || []).filter(cand => {
           if (allAbsentIdsOnDate.has(cand.id)) return false;
           const isTeaching = isSlotBusyForClassOrTeachers(DB.Timetable || [], '__CHECK_ONLY__', [cand.id], dayObj.id, slot.slotNum);
@@ -2805,7 +2648,6 @@
           );
           return !alreadyRelieving;
         });
-
         freeTeachers.sort((tA, tB) => {
           const loadA = (DB.Timetable || []).filter(x => x.dayId === dayObj.id && (Array.isArray(x.teacherIds) ? x.teacherIds : String(x.teacherIds).split(',')).includes(tA.id)).length
             + existingSameDateReliefs.filter(r => r.reliefTeacherId === tA.id).length;
@@ -2813,7 +2655,6 @@
             + existingSameDateReliefs.filter(r => r.reliefTeacherId === tB.id).length;
           return loadA - loadB;
         });
-
         const chosenRelief = freeTeachers[0] || null;
         const newRec = {
           id: 'REL-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
@@ -2832,76 +2673,61 @@
           reliefTeacherName: chosenRelief ? chosenRelief.name : 'Tiada Guru Lapang',
           reason: reason
         };
-
         DB.ReliefSchedules.push(newRec);
         existingSameDateReliefs.push(newRec);
         createdCount++;
       }
-
       saveLocalDB();
       renderReliefModule();
       await triggerSilentFullBackup();
       showToast(`Berjaya menjana ${createdCount} slot jadual guru ganti bagi ${absentTeacher?.name || 'guru'}.`, 'success');
     }
-
     function generateReliefReportPng() {
       const dateVal = document.getElementById('reliefDateInput')?.value || '';
       if (!dateVal) return showToast('Sila pilih tarikh laporan guru ganti dahulu.', 'error');
       const records = (DB.ReliefSchedules || []).filter(r => r.date === dateVal);
       if (records.length === 0) return showToast('Tiada rekod guru ganti untuk tarikh yang dipilih.', 'error');
-
       const sch = (DB.Schools || [])[0];
       const schoolName = (sch ? sch.name : (DB.SettingsMap.appName || 'MyJadual')).toUpperCase();
       const dayObj = detectDayObjectFromDate(dateVal);
       const dateTitle = `${formatMalayDate(dateVal)} ${dayObj ? '(' + dayObj.name + ')' : ''}`;
-
       const width = 1080;
       const height = 1920;
       const canvas = document.createElement('canvas');
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
-
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(0, 0, width, height);
-
       const headerHeight = 290;
       const grad = ctx.createLinearGradient(0, 0, width, headerHeight);
       grad.addColorStop(0, '#0f172a');
       grad.addColorStop(1, '#1e3a8a');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, headerHeight);
-
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(0, headerHeight - 8, width, 8);
-
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.font = 'bold 34px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(schoolName, width / 2, 85);
-
       ctx.fillStyle = '#93c5fd';
       ctx.font = 'bold 42px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText('JADUAL GURU GANTI', width / 2, 150);
-
       ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.beginPath();
       ctx.roundRect(190, 180, 700, 62, 16);
       ctx.fill();
-
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 28px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(`Tarikh: ${dateTitle}`, width / 2, 221);
-
       const marginX = 48;
       const tableW = width - marginX * 2;
       let curY = 335;
       const colWidths = [65, 245, 155, 165, 110, 244];
       const colHeaders = ['Bil', 'Guru Tidak Hadir', 'Subjek', 'Masa', 'Kelas', 'Guru Ganti'];
-
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(marginX, curY, tableW, 64);
-
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 21px "Plus Jakarta Sans", Arial, sans-serif';
       let colX = marginX;
@@ -2912,7 +2738,6 @@
         colX += colWidths[idx];
       });
       curY += 64;
-
       function drawWrappedCellText(text, x, y, maxW, lineHeight, maxLines = 3) {
         const words = String(text || '-').split(' ');
         const lines = [];
@@ -2932,30 +2757,23 @@
           ctx.fillText(l, x, y + idx * lineHeight);
         });
       }
-
       const availableBodyHeight = height - curY - 130;
       const rowH = Math.min(115, Math.max(72, Math.floor(availableBodyHeight / Math.max(records.length, 1))));
-
       records.forEach((rec, i) => {
         if (curY + rowH > height - 100) return;
-
         const absT = DB.Teachers.find(t => t.id === rec.absentTeacherId)?.name || rec.absentTeacherName || '-';
         const subObj = DB.Subjects.find(s => s.id === rec.subjectId);
         const subN = subObj ? `${subObj.name} (${subObj.shortName})` : (rec.subjectName || '-');
         const clsObj = DB.Classes.find(c => c.id === rec.classId);
         const clsN = clsObj ? clsObj.shortName : (rec.className || '-');
         const relT = DB.Teachers.find(t => t.id === rec.reliefTeacherId)?.name || rec.reliefTeacherName || '-';
-
         ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#f1f5f9';
         ctx.fillRect(marginX, curY, tableW, rowH);
-
         ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(marginX, curY, tableW, rowH);
-
         let cx = marginX;
         const rowValues = [String(i + 1), absT, subN, rec.timeRange || '-', clsN, relT];
-
         rowValues.forEach((val, cIdx) => {
           if (cIdx > 0) {
             ctx.beginPath();
@@ -2963,7 +2781,6 @@
             ctx.lineTo(cx, curY + rowH);
             ctx.stroke();
           }
-
           if (cIdx === 1) {
             ctx.fillStyle = '#b91c1c';
             ctx.font = 'bold 20px "Plus Jakarta Sans", Arial, sans-serif';
@@ -2977,7 +2794,6 @@
             ctx.fillStyle = '#0f172a';
             ctx.font = cIdx === 0 || cIdx === 4 ? 'bold 21px "Plus Jakarta Sans", Arial, sans-serif' : '600 19px "Plus Jakarta Sans", Arial, sans-serif';
           }
-
           const padTop = curY + 34;
           if (cIdx === 0 || cIdx === 3 || cIdx === 4) {
             ctx.textAlign = 'center';
@@ -2988,17 +2804,14 @@
           }
           cx += colWidths[cIdx];
         });
-
         curY += rowH;
       });
-
       ctx.fillStyle = '#e2e8f0';
       ctx.fillRect(0, height - 85, width, 85);
       ctx.fillStyle = '#475569';
       ctx.textAlign = 'center';
       ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(`Dijana melalui ${DB.SettingsMap.appName || 'MyJadual'} • © 2026 Zariff Legacy`, width / 2, height - 34);
-
       canvas.toBlob((blob) => {
         if (!blob) return showToast('Gagal menjana fail PNG.', 'error');
         const link = document.createElement('a');
@@ -3008,17 +2821,14 @@
         showToast('Laporan Guru Ganti (PNG 9:16) berjaya dijana dan dimuat turun!', 'success');
       }, 'image/png');
     }
-
     function exportReliefReportWord() {
       const dateVal = document.getElementById('reliefDateInput')?.value || '';
       if (!dateVal) return showToast('Sila pilih tarikh laporan guru ganti dahulu.', 'error');
       const records = (DB.ReliefSchedules || []).filter(r => r.date === dateVal);
       if (records.length === 0) return showToast('Tiada rekod guru ganti untuk tarikh yang dipilih.', 'error');
-
       const sch = (DB.Schools || [])[0];
       const schoolName = sch ? sch.name : (DB.SettingsMap.appName || 'MyJadual');
       const dayObj = detectDayObjectFromDate(dateVal);
-
       const rowsHtml = records.map((rec, i) => {
         const absT = DB.Teachers.find(t => t.id === rec.absentTeacherId)?.name || rec.absentTeacherName;
         const subN = DB.Subjects.find(s => s.id === rec.subjectId)?.name || rec.subjectName;
@@ -3036,7 +2846,6 @@
           </tr>
         `;
       }).join('');
-
       const wordHtml = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head><meta charset='utf-8'><title>Laporan Guru Ganti</title></head>
@@ -3063,7 +2872,6 @@
         </body>
         </html>
       `;
-
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
@@ -3071,7 +2879,6 @@
       link.click();
       showToast('Laporan Guru Ganti (Word) berjaya dijana dan dimuat turun.', 'success');
     }
-
     // ===================================================================
     // ENJIN PENJANA JADUAL & PENYELARASAN 56 PERATURAN
     // ===================================================================
@@ -3080,7 +2887,6 @@
       const [h, m] = String(t).split(':').map(Number);
       return (h || 0) * 60 + (m || 0);
     }
-
     function getClassSlotTime(classId, dayId, slotNum) {
       const tier = (DB.ScheduleTiers || []).find(t => {
         const arr = Array.isArray(t.classIds) ? t.classIds : String(t.classIds || '').split(',');
@@ -3097,7 +2903,6 @@
         isBreak: String(ts.isBreak) === 'true' || ts.isBreak === true
       };
     }
-
     function validateScheduleConflicts(entries) {
       const conflicts = [];
       const advMap = getSavedAdvancedRulesMap();
@@ -3107,7 +2912,6 @@
       const maxConsecVal = Number(advMap[6]?.active && advMap[6]?.val ? advMap[6].val : (DB.SettingsMap.ruleMaxConsecVal || 3));
       const maxDiffSubjDailyOn = Boolean(advMap[54]?.active);
       const maxDiffSubjDailyVal = Number(advMap[54]?.val || 4);
-
       for (let i = 0; i < entries.length; i++) {
         const a = entries[i];
         const trA = getClassSlotTime(a.classId, a.dayId, a.slotNum);
@@ -3140,7 +2944,6 @@
           }
         }
       }
-
       if (maxDailyOn || maxConsecOn || maxDiffSubjDailyOn) {
         (DB.Teachers || []).forEach(t => {
           (DB.Days || []).forEach(d => {
@@ -3173,7 +2976,6 @@
       }
       return conflicts;
     }
-
     function isSlotBusyForClassOrTeachers(placedEntries, classId, teacherIds, dayId, slotNum) {
       const trNew = getClassSlotTime(classId, dayId, slotNum);
       for (const existing of placedEntries) {
@@ -3191,16 +2993,13 @@
       }
       return false;
     }
-
     function generateTimetableEngine() {
       if (!DB.Classes.length || !DB.LessonAssignments.length || !DB.Days.length) {
         return showToast('Sila lengkapkan tetapan Hari, Kelas, Subjek dan Agihan Subjek dahulu.', 'error');
       }
-
       const registeredClassIds = new Set(DB.Classes.map(c => c.id));
       const activeCustomRules = (DB.CustomRules || []).filter(r => String(r.isActive) === 'true' || r.isActive === true);
       const advMap = getSavedAdvancedRulesMap();
-
       const baseTasks = [];
       DB.LessonAssignments.forEach(a => {
         if (!registeredClassIds.has(a.classId)) return;
@@ -3213,17 +3012,14 @@
           });
         });
       });
-
       let bestPlaced = [];
       let bestFailLogs = [];
       let bestFailCount = Infinity;
       const MAX_ATTEMPTS = 8;
-
       for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
         const placed = [];
         const logs = [];
         let failCount = 0;
-
         const tasks = [...baseTasks].sort((a, b) => {
           const pinA = activeCustomRules.some(r => r.ruleType === 'PIN_SLOT' && r.targetId === `ASSIGN:${a.id}`) ? 1 : 0;
           const pinB = activeCustomRules.some(r => r.ruleType === 'PIN_SLOT' && r.targetId === `ASSIGN:${b.id}`) ? 1 : 0;
@@ -3231,12 +3027,10 @@
           if (b.takeSlots !== a.takeSlots) return b.takeSlots - a.takeSlots;
           return attempt === 0 ? 0 : (Math.random() - 0.5);
         });
-
         tasks.forEach(task => {
           let isPlaced = false;
           const tArr = (Array.isArray(task.teacherIds) ? task.teacherIds : String(task.teacherIds || '').split(',')).filter(Boolean);
           const pinRule = activeCustomRules.find(r => r.ruleType === 'PIN_SLOT' && r.targetId === `ASSIGN:${task.id}`);
-
           const candidateDays = pinRule
             ? DB.Days.filter(d => d.id === pinRule.dayId)
             : [...DB.Days].sort((d1, d2) => {
@@ -3245,28 +3039,23 @@
                 if (count1 !== count2) return count1 - count2;
                 return Math.random() - 0.5;
               });
-
           for (const day of candidateDays) {
             if (advMap[1]?.active) {
               const alreadyOnDay = placed.some(p => p.assignId === task.id && p.dayId === day.id);
               if (alreadyOnDay) continue;
             }
-
             const tier = DB.ScheduleTiers.find(t => (Array.isArray(t.classIds) ? t.classIds : String(t.classIds || '').split(',')).includes(task.classId));
             const allDaySlots = tier
               ? DB.TimeSlots.filter(s => s.tierId === tier.id && s.dayId === day.id).sort((a, b) => Number(a.slotNum) - Number(b.slotNum))
               : Array.from({ length: 12 }, (_, idx) => ({ slotNum: idx + 1, isBreak: false }));
-
             const validTeachingSlots = allDaySlots.filter(s => String(s.isBreak) !== 'true' && s.isBreak !== true);
             const candidateStartSlots = pinRule
               ? validTeachingSlots.filter(s => Number(s.slotNum) === Number(pinRule.slotNum))
               : validTeachingSlots;
-
             for (const st of candidateStartSlots) {
               const startNum = Number(st.slotNum);
               const blockEntries = [];
               let validConsecutiveSequence = true;
-
               for (let k = 0; k < task.takeSlots; k++) {
                 const targetSlotNum = startNum + k;
                 const slotRecord = validTeachingSlots.find(ds => Number(ds.slotNum) === targetSlotNum);
@@ -3274,7 +3063,6 @@
                   validConsecutiveSequence = false;
                   break;
                 }
-
                 const blocked = activeCustomRules.some(r =>
                   r.dayId === day.id && Number(r.slotNum) === targetSlotNum && (
                     (r.ruleType === 'BLOCK_CLASS' && r.targetId === `CLS:${task.classId}`) ||
@@ -3285,12 +3073,10 @@
                   validConsecutiveSequence = false;
                   break;
                 }
-
                 if (isSlotBusyForClassOrTeachers(placed, task.classId, tArr, day.id, targetSlotNum)) {
                   validConsecutiveSequence = false;
                   break;
                 }
-
                 blockEntries.push({
                   assignId: task.id,
                   subjectId: task.subjectId,
@@ -3300,9 +3086,7 @@
                   slotNum: targetSlotNum
                 });
               }
-
               if (!validConsecutiveSequence) continue;
-
               const conflicts = validateScheduleConflicts([...placed, ...blockEntries]);
               if (conflicts.length === 0) {
                 placed.push(...blockEntries);
@@ -3312,7 +3096,6 @@
             }
             if (isPlaced) break;
           }
-
           if (!isPlaced) {
             failCount++;
             const sub = DB.Subjects.find(s => s.id === task.subjectId)?.name || task.subjectId;
@@ -3320,7 +3103,6 @@
             logs.push(`<div class="text-red-700"><i class="fa-solid fa-xmark mr-1"></i> Gagal menempatkan blok ${task.takeSlots} slot berturut-turut bagi <strong>${sub} (${cls})</strong>.</div>`);
           }
         });
-
         if (failCount < bestFailCount || (failCount === bestFailCount && placed.length > bestPlaced.length)) {
           bestPlaced = placed;
           bestFailLogs = logs;
@@ -3328,7 +3110,6 @@
         }
         if (bestFailCount === 0) break;
       }
-
       const summaryLogs = [...bestFailLogs];
       DB.Classes.forEach(cls => {
         const clsCount = bestPlaced.filter(p => p.classId === cls.id).length;
@@ -3339,18 +3120,15 @@
           summaryLogs.push(`<div class="text-blue-800"><i class="fa-solid fa-check-circle mr-1"></i> Kelas <strong>${cls.name}</strong>: ${clsCount} slot berjaya dijadualkan.</div>`);
         }
       });
-
       if (bestFailCount === 0) {
         summaryLogs.unshift('<div class="text-emerald-700 font-bold"><i class="fa-solid fa-check mr-1"></i> Semua jadual kelas berdaftar berjaya dijana tanpa sebarang pertembungan guru!</div>');
       }
-
       GENERATED_PREVIEW = bestPlaced;
       document.getElementById('generatorResultBox').classList.remove('hidden');
       document.getElementById('genSuccessCount').textContent = bestPlaced.length;
       document.getElementById('genFailCount').textContent = bestFailCount;
       document.getElementById('genLogMessages').innerHTML = summaryLogs.join('');
     }
-
     async function commitGeneratedTimetable() {
       if (!GENERATED_PREVIEW) return;
       const res = await callBackend({ action: 'saveTimetableBatch', entries: GENERATED_PREVIEW });
@@ -3362,7 +3140,6 @@
         showToast('Jadual waktu berjaya disimpan & dibackup!', 'success');
       }
     }
-
     // ===================================================================
     // PAPARAN JADUAL
     // ===================================================================
@@ -3374,7 +3151,6 @@
       sel.innerHTML = (list || []).map(x => `<option value="${x.id}">${x.name} (${x.shortName})</option>`).join('');
       if (cur && list.some(x => x.id === cur)) sel.value = cur;
     }
-
     function getHeaderTimeRangesForEntity(mode, entityId) {
       let relevantSlots = [];
       if (mode === 'class') {
@@ -3389,14 +3165,12 @@
       if (relevantSlots.length === 0) {
         relevantSlots = DB.TimeSlots || [];
       }
-
       const slotNumbersSet = new Set();
       relevantSlots.forEach(s => { if (s.slotNum) slotNumbersSet.add(Number(s.slotNum)); });
       (DB.Timetable || []).forEach(t => { if (t.slotNum) slotNumbersSet.add(Number(t.slotNum)); });
       if (slotNumbersSet.size === 0) {
         for (let i = 1; i <= 8; i++) slotNumbersSet.add(i);
       }
-
       const sortedNums = Array.from(slotNumbersSet).sort((a, b) => a - b);
       let defaultDurationMin = 30;
       const sampleTimed = relevantSlots.find(s => s.startTime && s.endTime);
@@ -3404,15 +3178,12 @@
         const diff = timeToMin(sampleTimed.endTime) - timeToMin(sampleTimed.startTime);
         if (diff > 0) defaultDurationMin = diff;
       }
-
       const minToTimeStr = (totalMins) => {
         const h = Math.floor(totalMins / 60) % 24;
         const m = totalMins % 60;
         return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
       };
-
       let lastKnownEndMin = sampleTimed ? timeToMin(sampleTimed.startTime) : (7 * 60 + 30);
-
       return sortedNums.map(num => {
         const matched = relevantSlots.find(s => Number(s.slotNum) === num);
         let label = '';
@@ -3429,7 +3200,6 @@
         return { slotNum: num, label, isBreak };
       });
     }
-
     function renderTimetableGrid() {
       const mode = document.getElementById('viewGridMode').value;
       const entityId = document.getElementById('viewGridEntityId').value;
@@ -3438,10 +3208,8 @@
         container.innerHTML = '<div class="p-8 text-center text-slate-400 text-xs">Sila lengkapkan tetapan dan jana jadual waktu terlebih dahulu.</div>';
         return;
       }
-
       const columns = getHeaderTimeRangesForEntity(mode, entityId);
       const daysSorted = [...DB.Days].sort((a, b) => Number(a.orderIndex) - Number(b.orderIndex));
-
       let html = `<table id="printableTimetableTable" class="w-full border-collapse border border-slate-300 text-xs">
         <thead>
           <tr class="bg-slate-900 text-white">
@@ -3453,7 +3221,6 @@
         </th>`;
       });
       html += `</tr></thead><tbody>`;
-
       daysSorted.forEach(day => {
         html += `<tr><td class="p-2.5 border border-slate-300 font-bold bg-slate-100">${day.name}</td>`;
         columns.forEach(col => {
@@ -3497,14 +3264,12 @@
       html += `</tbody></table>`;
       container.innerHTML = html;
     }
-
     function exportTimetableToWord() {
       const mode = document.getElementById('viewGridMode').value;
       const entityId = document.getElementById('viewGridEntityId').value;
       if (!entityId || !DB.Days.length) {
         return showToast('Tiada jadual dipaparkan untuk dicetak ke Word.', 'error');
       }
-
       const sch = (DB.Schools || [])[0];
       const schoolName = sch ? sch.name : (DB.SettingsMap.appName || 'MyJadual');
       const schoolYear = sch ? `Tahun ${sch.year}` : '';
@@ -3513,17 +3278,14 @@
         : DB.Teachers.find(t => t.id === entityId);
       const entityLabel = entityObj ? `${entityObj.name} (${entityObj.shortName})` : entityId;
       const modeTitle = mode === 'class' ? 'JADUAL WAKTU KELAS' : 'JADUAL WAKTU INDIVIDU GURU';
-
       const columns = getHeaderTimeRangesForEntity(mode, entityId);
       const daysSorted = [...DB.Days].sort((a, b) => Number(a.orderIndex) - Number(b.orderIndex));
-
       let tableRows = `<tr>
         <th style="background:#1e293b;color:#ffffff;padding:8px;border:1px solid #475569;text-align:center;">HARI / MASA</th>`;
       columns.forEach(col => {
         tableRows += `<th style="background:#1e293b;color:#ffffff;padding:8px;border:1px solid #475569;text-align:center;">${col.label}</th>`;
       });
       tableRows += `</tr>`;
-
       daysSorted.forEach(day => {
         tableRows += `<tr><td style="background:#f1f5f9;font-weight:bold;padding:8px;border:1px solid #94a3b8;">${day.name}</td>`;
         columns.forEach(col => {
@@ -3557,7 +3319,6 @@
         });
         tableRows += `</tr>`;
       });
-
       const wordHtml = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head><meta charset='utf-8'><title>${modeTitle} - ${entityLabel}</title>
@@ -3577,7 +3338,6 @@
         </body>
         </html>
       `;
-
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
@@ -3586,7 +3346,6 @@
       link.click();
       showToast('Fail jadual Microsoft Word berjaya dimuat turun!', 'success');
     }
-
     function openManualSlotModal() {
       document.getElementById('manAssignId').innerHTML = (DB.LessonAssignments || []).map(a => {
         const sub = DB.Subjects.find(s => s.id === a.subjectId)?.shortName || '';
@@ -3596,7 +3355,6 @@
       document.getElementById('manDayId').innerHTML = (DB.Days || []).map(d => `<option value="${d.id}">${d.name}</option>`).join('');
       document.getElementById('manualSlotModal').classList.remove('hidden');
     }
-
     async function submitManualSlot(e) {
       e.preventDefault();
       const assign = DB.LessonAssignments.find(a => a.id === document.getElementById('manAssignId').value);
@@ -3619,14 +3377,12 @@
         showToast('Slot manual ditambah.', 'success');
       }
     }
-
     function clearAllTimetableConfirm() {
       openConfirmModal('Kosongkan Jadual Waktu', 'Adakah anda pasti mahu memadam semua slot jadual waktu semasa?', async () => {
         const res = await callBackend({ action: 'saveTimetableBatch', entries: [] });
         if (res.status === 'success') { DB = res.data; refreshAllViews(); showToast('Jadual dikosongkan.', 'success'); }
       });
     }
-
     // ===================================================================
     // DASHBOARD & SUPER ADMIN
     // ===================================================================
@@ -3638,7 +3394,6 @@
       document.getElementById('dashTeachersCount').textContent = (DB.Teachers || []).length;
       document.getElementById('dashClassesCount').textContent = (DB.Classes || []).length;
       document.getElementById('dashTimetableCount').textContent = (DB.Timetable || []).length;
-
       const conflicts = validateScheduleConflicts(DB.Timetable || []);
       const badge = document.getElementById('conflictBadge');
       const list = document.getElementById('dashboardConflictList');
@@ -3652,13 +3407,11 @@
         list.innerHTML = conflicts.map(c => `<div class="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-800">${c}</div>`).join('');
       }
     }
-
     function renderSuperAdmin() {
       if (!CURRENT_USER || CURRENT_USER.role !== 'SuperAdmin') return;
       document.getElementById('saAppName').value = DB.SettingsMap.appName || 'MyJadual';
       document.getElementById('saLogoUrl').value = DB.SettingsMap.appLogoUrl || '';
       document.getElementById('saAudioUrl').value = DB.SettingsMap.appAudioUrl || '';
-
       document.getElementById('saWhatsappTableBody').innerHTML = (DB.SuperAdminWhatsapps || []).map(w => {
         const isPri = String(w.isPrimary) === 'true' || w.isPrimary === true;
         return `
@@ -3675,7 +3428,6 @@
           </tr>
         `;
       }).join('') || '<tr><td colspan="4" class="p-3 text-center text-slate-400">Tiada nombor WhatsApp Super Admin didaftarkan.</td></tr>';
-
       document.getElementById('usersTableBody').innerHTML = (DB.Users || []).map(u => {
         const isAktif = (u.status || 'Aktif').toLowerCase() === 'aktif';
         const validLabel = formatValidDateRange(u.validFrom, u.validTo);
@@ -3698,7 +3450,6 @@
         `;
       }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">Tiada pengguna didaftarkan.</td></tr>';
     }
-
     async function saveSuperAdminWhatsapp(e) {
       e.preventDefault();
       const record = {
@@ -3715,21 +3466,18 @@
         showToast('Nombor WhatsApp Super Admin disimpan.', 'success');
       }
     }
-
     function resetSaWaForm() {
       document.getElementById('saWaEditId').value = '';
       document.getElementById('saWaLabel').value = '';
       document.getElementById('saWaNumber').value = '';
       document.getElementById('saWaIsPrimary').checked = true;
     }
-
     function editSuperAdminWhatsapp(w) {
       document.getElementById('saWaEditId').value = w.id;
       document.getElementById('saWaLabel').value = w.label;
       document.getElementById('saWaNumber').value = w.phone;
       document.getElementById('saWaIsPrimary').checked = String(w.isPrimary) === 'true' || w.isPrimary === true;
     }
-
     async function saveSuperAdminBranding(e) {
       e.preventDefault();
       const settings = {
@@ -3740,7 +3488,6 @@
       const res = await callBackend({ action: 'updateSettings', settings });
       if (res.status === 'success') { DB = res.data; applyBranding(); showToast('Identiti dikemas kini.', 'success'); }
     }
-
     async function updateSuperAdminCredentials(e) {
       e.preventDefault();
       const newId = document.getElementById('saNewId').value.trim();
@@ -3750,7 +3497,6 @@
         if (res.status === 'success') { showToast('Kelayakan ditukar.', 'success'); logoutUser(); }
       });
     }
-
     async function saveUserAccount(e) {
       e.preventDefault();
       const validFrom = document.getElementById('usrValidFrom').value;
@@ -3780,7 +3526,6 @@
         showToast('Akaun pengguna & tempoh sah aktif disimpan.', 'success');
       }
     }
-
     function editUserAccount(u) {
       document.getElementById('usrRecordId').value = u.id;
       document.getElementById('usrName').value = u.name;
@@ -3790,7 +3535,6 @@
       document.getElementById('usrValidTo').value = u.validTo || '';
       document.getElementById('usrStatus').value = u.status || 'Aktif';
     }
-
     async function toggleUserStatus(uid) {
       const u = DB.Users.find(x => x.id === uid);
       if (!u) return;
@@ -3798,7 +3542,6 @@
       const res = await callBackend({ action: 'saveRecord', sheet: 'Users', record: { ...u, status: newStatus } });
       if (res.status === 'success') { DB = res.data; renderSuperAdmin(); showToast('Status pengguna dikemas kini.', 'success'); }
     }
-
     function exportTimetableCSV() {
       const headers = ['Hari', 'Slot', 'Kelas', 'Subjek', 'Guru'];
       const rows = (DB.Timetable || []).map(t => {
@@ -3816,7 +3559,6 @@
       link.download = 'MyJadual_Eksport.csv';
       link.click();
     }
-
     function downloadFullBackupJSON() {
       const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
       const link = document.createElement('a');
@@ -3824,7 +3566,6 @@
       link.download = `MyJadual_Sandaran_${new Date().toISOString().slice(0, 10)}.json`;
       link.click();
     }
-
     let pendingConfirmCallback = null;
     function openConfirmModal(title, message, onConfirm) {
       document.getElementById('confirmTitle').textContent = title;
@@ -3843,7 +3584,6 @@
         await fn();
       }
     });
-
     function confirmDeleteRecord(sheet, id) {
       openConfirmModal('Sahkan Pemadaman', `Adakah anda pasti mahu memadam rekod ini daripada ${sheet}?`, async () => {
         const res = await callBackend({ action: 'deleteRecord', sheet, id });
